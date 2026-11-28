@@ -580,7 +580,6 @@
     .exam-container { max-width: 1080px; margin: 0 auto; background: var(--bg-board); border: 3px solid var(--navy-dark); border-radius: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5); overflow: hidden; user-select: none; }
     .exam-hero { background: radial-gradient(circle at 50% 45%, #1d3c63 0%, #11253e 60%, #0b192c 100%); border-bottom: 3px solid var(--gold-main); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #ffffff; }
     .exam-hero-right { display: flex; align-items: center; gap: 14px; }
-    .exam-hero-logo { width: 78px; height: 78px; border-radius: 50%; border: 2px solid var(--gold-main); object-fit: cover; }
     .exam-hero-titles h2 { color: var(--gold-bright); font-size: 22px; font-weight: 800; margin-bottom: 4px; }
     .exam-hero-titles p { color: #cbd5e1; font-size: 13.5px; font-weight: 600; }
     .exam-status-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -668,7 +667,7 @@
       <button type="button" class="tab-btn" id="tabBtnExam" data-target="viewExamPortal">
         <span>📝 موقع اختبار الترقية الإلكتروني (30 سؤالاً)</span>
       </button>
-      <button type="button" class="tab-btn" id="tabBtnAdmin" data-target="viewAdminPanel" style="display: none;" id="adminTabBtn">
+      <button type="button" class="tab-btn" id="tabBtnAdmin" data-target="viewAdminPanel" style="display: none;">
         <span>🤖 لوحة التحكم وإدارة البوت</span>
       </button>
       <button type="button" class="tab-btn" id="unlockAdminBtn">
@@ -681,7 +680,6 @@
        VIEW 1: OFFICIAL SCOREBOARD & PRINTABLE DASHBOARD
        =================================================================== -->
   <div class="view-section active" id="viewDashboard">
-    <!-- Interactive Editor & Print Toolbar -->
     <div class="control-bar" id="controlBar">
       <div class="control-group">
         <div class="control-hint">
@@ -690,30 +688,28 @@
         </div>
         <button type="button" class="btn btn-gold" id="btnAddRow" title="إضافة صف مرشح جديد"><span>+ إضافة مرشح</span></button>
         <button type="button" class="btn btn-navy" id="btnRemoveRow" title="حذف آخر صف في الجدول"><span>- حذف آخر صف</span></button>
-        <div class="pass-input-wrap" title="حدد الدرجة الصغرى للاجتياز من 100 (بدون البونص)">
+        <div class="pass-input-wrap" title="حدد الدرجة الصغرى للاجتياز من 100">
           <span>درجة الاجتياز:</span>
           <input type="number" id="passThresholdInput" min="0" max="100" value="60" />
           <button type="button" class="btn btn-navy" id="btnSetPass60" style="padding: 2px 7px; font-size: 11.5px;">60%</button>
         </div>
       </div>
       <div class="control-group">
+        <button type="button" class="btn btn-navy" id="btnSyncSheet" title="تحديث فوري من Google Sheets"><span>🔄 مزامنة من الشيت</span></button>
         <button type="button" class="btn btn-gold" id="btnLoadSheriffData"><span>🛡️ استيراد مرشحي قطاع الشيرف</span></button>
-        <button type="button" class="btn btn-red" id="btnZeroScores"><span>🔄 تصفير الدرجات</span></button>
+        <button type="button" class="btn btn-red" id="btnZeroScores"><span>🗑️ تصفير الدرجات</span></button>
         <button type="button" class="btn btn-navy" id="btnExportCSV"><span>📥 تصدير Excel / CSV</span></button>
         <button type="button" class="btn btn-green" id="btnPrint"><span>🖨️ طباعة / حفظ PDF</span></button>
       </div>
     </div>
 
-    <!-- Hidden file input for changing logo -->
     <input type="file" id="logoFileInput" accept="image/*" style="display: none;" />
 
-    <!-- Main Printable Official Sheet -->
     <div class="sheet-wrapper" id="printableSheet">
       <div class="sheet-inner">
 
         <!-- TOP ORNATE BANNER -->
         <header class="top-banner">
-          <!-- 4 Golden Corner Arabesque Ornaments -->
           <svg class="corner-ornament corner-tr" viewBox="0 0 60 60" fill="none"><path d="M4 4 H46 M4 4 V46 M10 10 H36 M10 10 V36" stroke="#c8a45c" stroke-width="2" stroke-linecap="round"/><path d="M4 18 C14 18 18 14 18 4 M4 28 C20 28 28 20 28 4" stroke="#e5c378" stroke-width="1.5" fill="none"/><circle cx="10" cy="10" r="3" fill="#e5c378"/><circle cx="22" cy="10" r="1.8" fill="#c8a45c"/><circle cx="10" cy="22" r="1.8" fill="#c8a45c"/></svg>
           <svg class="corner-ornament corner-tl" viewBox="0 0 60 60" fill="none"><path d="M4 4 H46 M4 4 V46 M10 10 H36 M10 10 V36" stroke="#c8a45c" stroke-width="2" stroke-linecap="round"/><path d="M4 18 C14 18 18 14 18 4 M4 28 C20 28 28 20 28 4" stroke="#e5c378" stroke-width="1.5" fill="none"/><circle cx="10" cy="10" r="3" fill="#e5c378"/><circle cx="22" cy="10" r="1.8" fill="#c8a45c"/><circle cx="10" cy="22" r="1.8" fill="#c8a45c"/></svg>
           <svg class="corner-ornament corner-br" viewBox="0 0 60 60" fill="none"><path d="M4 4 H46 M4 4 V46 M10 10 H36 M10 10 V36" stroke="#c8a45c" stroke-width="2" stroke-linecap="round"/><path d="M4 18 C14 18 18 14 18 4 M4 28 C20 28 28 20 28 4" stroke="#e5c378" stroke-width="1.5" fill="none"/><circle cx="10" cy="10" r="3" fill="#e5c378"/><circle cx="22" cy="10" r="1.8" fill="#c8a45c"/><circle cx="10" cy="22" r="1.8" fill="#c8a45c"/></svg>
@@ -722,7 +718,7 @@
           <!-- Right side: Official Logo & Committee Name -->
           <div class="banner-right">
             <div class="logo-container" id="logoTrigger" title="اضغط لتغيير الشعار">
-              <img id="officialLogoImg" src="https://i.imgur.com/8f8140.png" alt="شعار لجنة ترشيح الضباط" />
+              <img id="officialLogoImg" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%230d1e33' stroke='%23c8a45c' stroke-width='4'/><polygon points='50,15 59,38 84,38 64,53 71,77 50,62 29,77 36,53 16,38 41,38' fill='%23e5c378'/></svg>" alt="شعار لجنة ترشيح الضباط" />
               <div class="logo-overlay">تغيير الشعار</div>
             </div>
             <div class="agency-titles">
@@ -735,7 +731,7 @@
           <div class="banner-center">
             <h1 class="course-title-main" contenteditable="true" id="editMainTitle">رصد درجات الاختبار العملي والنظري لـ دورة ترشيح الضباط</h1>
             <div class="course-rank-title" contenteditable="true" id="editRankTitle">( رئيس رُقباء )</div>
-            <div class="course-year-sub" contenteditable="true" id="editCourseSub">دورة ترشيح الضباط • العام التدريبي 1445 هـ / 2023 م</div>
+            <div class="course-year-sub" contenteditable="true" id="editCourseSub">دورة ترشيح الضباط • العام التدريبي 1447 هـ / 2026 م</div>
           </div>
 
           <!-- Left side: Metadata Box -->
@@ -744,15 +740,15 @@
               <div class="meta-box-header" contenteditable="true" id="editCountryHeader">المملكة العربية السعودية</div>
               <div class="meta-row">
                 <span class="meta-label">رقم الدورة:</span>
-                <span class="meta-val" contenteditable="true" id="editCourseCode">TR-2023/01</span>
+                <span class="meta-val" contenteditable="true" id="editCourseCode">TR-2026/01</span>
               </div>
               <div class="meta-row">
                 <span class="meta-label">تاريخ الرصد:</span>
-                <span class="meta-val-rtl" contenteditable="true" id="editCourseDate">1445 هـ</span>
+                <span class="meta-val-rtl" contenteditable="true" id="editCourseDate">1447 هـ</span>
               </div>
               <div class="meta-row">
                 <span class="meta-label">الحالة:</span>
-                <span class="meta-val-rtl" contenteditable="true" id="editCourseStatus">مكتملة</span>
+                <span class="meta-val-rtl" contenteditable="true" id="editCourseStatus">معتمدة</span>
               </div>
             </div>
           </div>
@@ -791,9 +787,7 @@
                     <th class="sub-th" contenteditable="true">الحالة</th>
                   </tr>
                 </thead>
-                <tbody id="candidatesBody">
-                  <!-- Populated dynamically by JS -->
-                </tbody>
+                <tbody id="candidatesBody"></tbody>
               </table>
             </div>
           </section>
@@ -828,6 +822,30 @@
                 <div class="kpi-mini-card"><div class="kpi-mini-info"><div class="kpi-mini-label">متوسط الدرجات</div><div class="kpi-mini-val val-gold" id="kpiAvgScore">0.0</div></div></div>
                 <div class="kpi-mini-card"><div class="kpi-mini-info"><div class="kpi-mini-label">أعلى درجة</div><div class="kpi-mini-val val-gold" id="kpiMaxScore">0.0</div></div></div>
               </div>
+              <div class="breakdown-card">
+                <div class="breakdown-header"><span>تفاصيل نسب وتقييم الدورة</span></div>
+                <table class="breakdown-table">
+                  <thead>
+                    <tr>
+                      <th>الحالة</th>
+                      <th>العدد</th>
+                      <th>النسبة</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-pass-summary">
+                      <td>ناجح (مجتاز)</td>
+                      <td id="tblPassCount">0</td>
+                      <td class="pct-cell" id="tblPassPct">0.0%</td>
+                    </tr>
+                    <tr class="row-fail-summary">
+                      <td>راسب (غير مجتاز)</td>
+                      <td id="tblFailCount">0</td>
+                      <td class="pct-cell" id="tblFailPct">0.0%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </aside>
         </div>
@@ -842,7 +860,7 @@
   </div>
 
   <!-- ===================================================================
-       VIEW 2: SECURE PROMOTION EXAM PORTAL (30 QUESTIONS FROM GOOGLE FORM)
+       VIEW 2: SECURE PROMOTION EXAM PORTAL (30 QUESTIONS)
        =================================================================== -->
   <div class="view-section" id="viewExamPortal">
     <div class="exam-container" id="examContainerBox">
@@ -860,7 +878,7 @@
       </div>
 
       <div class="exam-body">
-        <!-- STEP 1: CANDIDATE LOGIN & ANTI-CHEAT PLEDGE -->
+        <!-- STEP 1: CANDIDATE LOGIN -->
         <div class="exam-login-card" id="examLoginStep">
           <h3>🔐 تسجيل دخول المرشح لبدء الاختبار الرسمي</h3>
           <div class="security-rules-box">
@@ -868,7 +886,7 @@
             <ul style="margin-right: 18px; margin-top: 4px;">
               <li>يتكون الاختبار من <strong>30 سؤالاً</strong> موزعة على 4 أقسام رسمية بإجمالي <strong>60 درجة</strong>.</li>
               <li>يمنع النسخ أو اللصق أو فتح نوافذ أخرى أثناء الاختبار؛ يرصد النظام أي تبديل للنافذة ويسجله.</li>
-              <li>يتم خلط ترتيب الخيارات آلياً لكل مرشح، وتُرحّل الدرجة مباشرة إلى جدول الرصد للجنة للقيام باعتمادها النهائي.</li>
+              <li>يتم خلط ترتيب الخيارات آلياً لكل مرشح، وتُرحّل الدرجة مباشرة إلى الديسكورد وجدول الرصد للجنة للقيام باعتمادها.</li>
             </ul>
           </div>
           <div class="form-grid">
@@ -877,7 +895,15 @@
               <select id="examQuickRoster">
                 <option value="">-- اختر اسمك من الكشف أو اكتبه يدوياً بالأسفل --</option>
                 <option value="هاني الحربي|P-010">هاني الحربي — P-010</option>
+                <option value="سلطان السلطان|P-015">سلطان السلطان — P-015</option>
+                <option value="صفوان الدواسر|P-016">صفوان الدواسر — P-016</option>
+                <option value="عبدالله عبدالرحمن|P-017">عبدالله عبدالرحمن — P-017</option>
+                <option value="صالح العباسي|P-019">صالح العباسي — P-019</option>
+                <option value="شداد بن سداح|P-021">شداد بن سداح — P-021</option>
+                <option value="حمزة حامد|P-022">حمزة حامد — P-022</option>
                 <option value="جلود العنزي|P-027">جلود العنزي — P-027</option>
+                <option value="محماس بن هادي|P-158">محماس بن هادي — P-158</option>
+                <option value="عبدالعزيز غالب|P-255">عبدالعزيز غالب — P-255</option>
               </select>
             </div>
             <div class="form-field">
@@ -928,7 +954,7 @@
           <div class="exam-result-card">
             <div style="font-size: 40px; margin-bottom: 6px;">🎖️</div>
             <h3 style="color: var(--navy-main); font-size: 22px; font-weight: 800; margin-bottom: 4px;" id="resCandHeader">تم استلام وتصحيح الاختبار بنجاح</h3>
-            <p style="color: #475569; font-size: 14px; font-weight: 700; margin-bottom: 14px;">تم ترحيل درجات الاختبار النظري آلياً إلى روم المجتازين بانتظار اعتماد اللجنة.</p>
+            <p style="color: #475569; font-size: 14px; font-weight: 700; margin-bottom: 14px;">تم ترحيل درجات الاختبار النظري آلياً إلى روم الديسكورد وقاعدة البيانات بانتظار اعتماد اللجنة.</p>
             <div class="result-grid">
               <div class="result-sec-box"><span>مستند الدورة</span><strong id="resScoreT1">0 / 15</strong></div>
               <div class="result-sec-box"><span>الدورات السابقة</span><strong id="resScoreT2">0 / 15</strong></div>
@@ -966,8 +992,8 @@
                 <option value="full">🏆 الاعتماد النهائي الشامل للمرشح (من 100 + بونص)</option>
               </select>
             </div>
-            <div class="form-field"><label>مسؤول الترحيل والاعتماد:</label><input type="text" id="discordApproverInput" value="[P-012] هاني الحربي" /></div>
-            <div class="form-field"><label>رابط Discord Webhook لروم #المجتازين:</label><input type="text" id="discordWebhookUrl" placeholder="https://discord.com/api/webhooks/..." style="direction: ltr;" /></div>
+            <div class="form-field"><label>مسؤول الترحيل والاعتماد:</label><input type="text" id="discordApproverInput" value="[P-010] هاني الحربي" /></div>
+            <div class="form-field"><label>رابط Discord Webhook لروم #المجتازين:</label><input type="text" id="discordWebhookUrl" value="https://discord.com/api/webhooks/1573060575456530514/1i7tdJypxPUhiUwTe8ZJACTnreILO2buqwjM4fSuDSqwEk6FbMsYQVeVoZAPagpl9Nom" style="direction: ltr;" /></div>
           </div>
           <div>
             <div style="font-size: 12.5px; font-weight: 800; color: var(--navy-main); margin-bottom: 6px;">معاينة رسالة البوت:</div>
@@ -988,7 +1014,7 @@
             <div class="form-field"><label>رمز دخول الاختبار للمرشحين:</label><input type="text" id="adminExamPinInput" value="TR-2023" style="direction: ltr; text-align: center;" /></div>
             <div class="form-field"><label>مدة الاختبار (بالدقائق):</label><input type="number" id="adminExamMinutesInput" value="20" min="5" /></div>
           </div>
-          <div style="font-size: 12.5px; font-weight: 800; color: var(--navy-main);">بنك الإجابات النموذجية للاختبار:</div>
+          <div style="font-size: 12.5px; font-weight: 800; color: var(--navy-main);">بنك الإجابات النموذجية المعتمد للاختبار (30 سؤالاً):</div>
           <div id="adminQuestionBankList" style="max-height: 360px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;"></div>
         </div>
       </section>
@@ -999,42 +1025,53 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'officers_course_dashboard_v3';
+      const STORAGE_KEY = 'officers_course_dashboard_v4';
+      // ضع رابط تطبيق الويب (Web App URL) المستخرج من Google Apps Script هنا:
+      const SHEET_WEB_APP_URL = "";
+      // رابط ويب هوك روم الاختبار النظري لاستقبال النتائج الفورية
+      const THEORY_WEBHOOK_URL = "https://discord.com/api/webhooks/1573060575456530514/1i7tdJypxPUhiUwTe8ZJACTnreILO2buqwjM4fSuDSqwEk6FbMsYQVeVoZAPagpl9Nom";
 
       // =========================================================================
-      // OFFICIAL 30 GRADED QUESTIONS
+      // OFFICIAL 30 GRADED QUESTIONS (EXACT ORDER & ANSWER KEY FROM YOUR FORM)
       // =========================================================================
       const EXAM_QUESTIONS = [
-        { id: 1, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ماهو ترشيح الضباط ؟', options: ['هي دورة تاسيسية للمترشحين لرتبة ملازم ل تدريبهم و تاهيلهم للقيادة العسكرية بالشكل الصحيح', 'هي تعليم العسكر كيفية المباشرة كضابط ميداني فقط دون التزامات إدارية', 'اختبار نظري فقط لترقية الأفراد دون تأهيل قيادي أو ميداني', 'دورة اختيارية للأفراد الراغبين في الانتقال لإدارة الطرق'], correct: 0 },
-        { id: 2, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'أذكر الرتب العسكرية للضباط في قطاع الشيرف ؟', options: ['ملازم - ملازم اول - نقيب - رائد - مقدم ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'جندي - جندي اول - عريف - وكيل رقيب - رقيب - رقيب اول - رئيس رقباء', 'رئيس رقباء - ملازم - نقيب - رائد - عميد - لواء فقط', 'ملازم - نقيب - مقدم - عقيد - فريق اول فقط'], correct: 0 },
-        { id: 3, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر أهم صفتين يجب أن يمتلكها الضابط الناجح:', options: ['القدوة الحسنة واتخاذ القرار تحت الضغط', 'المرونة الدائمة وتجنب الصدام مع الأفراد', 'الأقدمية في الخدمة فقط دون النظر للانضباط', 'التساهل مع المخالفات لكسب ود الأفراد'], correct: 0 },
-        { id: 4, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر السلوكيات التي تمنع على الضابط أثناء المباشرة ؟', options: ['مجازاة العسكري أمام المواطنين واستعمال الكاربون بشكل عشوائي', 'تطبيق تعليمات الانضباط داخل الدورة والالتزام بالسرية التامة أثناء الإجازة', 'توزيع الوحدات الميدانية ومتابعة البلاغات عبر العمليات', 'التأكد من هوية المخالف قبل اتخاذ الإجراء النظامي'], correct: 0 },
-        { id: 5, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر مفهوم الضابط ودوره في المنظومة الأمنية:', options: ['ضبط الميدان بشكل عام، والتأكد من سريان البلاغات بلا عشوائية، ومنع تكدس أكثر من 3 عساكر في الحالة الواحدة', 'متابعة نداءات الاستغاثة، والسماح بمباشرة أكثر من 3 عساكر في الحالة، وتولي حالات السجن شخصياً', 'التعقيب خلف ضباط المناطق، والسماح للوحدات بأخذ غفوة لا تتجاوز 15 دقيقة، ومباشرة جميع الحالات', 'الاقتصار على الأعمال المكتبية والإدارية دون الإشراف على الميدان'], correct: 0 },
-        { id: 6, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ما الهدف من التأكد من مباشرة العساكر للميدان؟', options: ['ضبط الميدان وضمان سريان العمل والبلاغات بانتظام وتوزيع التغطية ومنع التكدس أو الغفوات الطويلة', 'توجيه جميع الوحدات المتواجدة إلى موقع واحد لضمان الكثافة العددية في كل بلاغ', 'إعفاء ضباط المناطق من متابعة الوحدات التابعة لهم', 'حصر المخالفات المرورية فقط دون الحالات الجنائية'], correct: 0 },
-        { id: 7, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'عند ضبط مخالف يجب على الضابط أولاً:', options: ['التأكد من هويته', 'ترك المخالف يغادر', 'مصادرة المركبة فوراً دون التحقق من الهوية', 'إحالته للسجن مباشرة دون إبلاغ بالتهمة'], correct: 0 },
-        { id: 8, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'وجود أكثر من دورية في نفس الموقع (تنويه: لا يوجد حالة في الموقع) يؤدي إلى:', options: ['تكدس وإرباك في الموقع', 'تنظيم العمل', 'سرعة الإنجاز', 'زيادة الأمن'], correct: 0 },
-        { id: 9, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ما الإجراء المترتب على استغلال الضابط لصلاحياته أو نفوذه لتحقيق مصالح شخصية؟', options: ['يُعد مخالفة صريحة لتعليمات الانضباط ويعرّض صاحبه للمساءلة من الشؤون العسكرية', 'يُعد تصرفاً نظامياً متى ما كان الهدف منه تسريع إنهاء المعاملات الخاصة بالزملاء', 'يُسمح به بشكل محدود خارج أوقات الذروة بشرط عدم الإضرار بسير العمل الميداني', 'يُكتفى بتنبيه شفوي فقط ولا يسجل في ملفه العسكري'], correct: 0 },
-        { id: 10, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'واجب الضابط تجاه الوحدات التابعة له هو:', options: ['متابعتها والتعقيب خلفها لضمان سريان العمل ومنع التكدس', 'عدم التدخل في توزيعها الميداني', 'ترك التوجيه للعمليات فقط دون إشراف', 'الاكتفاء بمراجعة التقارير الأسبوعية'], correct: 0 },
+        // القسم 1: مستند الدورة (10 أسئلة = 15 درجة)
+        { id: 1, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ماهو ترشيح الضباط ؟', options: ['هي دورة تاسيسية لتعليم و تدريب الافراد على اتخاذ القرار المناسب في الوقت المناسب', 'هي دورة تأسيسية لتعليم العسكري الرماية و المداهمة و أدارة الوحدات أثناء المداهمات', 'هي تعليم العسكر كيفية المباشرة كضابط', 'هي دورة تاسيسية للمترشحين لرتبة ملازم ل تدريبهم و تاهيلهم للقيادة العسكرية بالشكل الصحيح'], correct: 3 },
+        { id: 2, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'أذكر الرتب العسكرية للضباط في قطاع الشيرف ؟', options: ['ملازم - ملازم اول - نقيب - مقدم ركن - رائد ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد - مقدم ركن- عميد ركن - عقيد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد - مقدم ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد ركن - مقدم ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن'], correct: 2 },
+        { id: 3, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر أهم صفتين يجب أن يمتلكها الضابط الناجح:', options: ['القدوة الحسنة واتخاذ القرار تحت الضغط', 'الحزم المفرط وفرض الهيبة بالقوة', 'المرونة الدائمة وتجنب الصدام مع الأفراد', 'السرعة في التنفيذ وتفويض كامل المسؤوليات'], correct: 0 },
+        { id: 4, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر السلوكيات التي تمنع على الضابط أثناء المباشرة ؟', options: ['مجازاة العسكري على انفراد واستعمال الكاربون في الحالات الطارئة', 'رفع التقارير للشؤون العسكرية ومناقشة ملاحظات الأفراد بعد انتهاء المهمة', 'مجازاة العسكري أمام المواطنين واستعمال الكاربون بشكل عشوائي', 'تطبيق تعليمات الانضباط داخل الدورة والالتزام بالسرية التامة أثناء الإجازة'], correct: 2 },
+        { id: 5, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر مفهوم الضابط ودوره في المنظومة الأمنية:', options: ['ضبط الميدان بشكل عام، والتأكد من سريان البلاغات بلا عشوائية، ومنع تكدس أكثر من 3 عساكر في الحالة الواحدة', 'متابعة نداءات الاستغاثة، والسماح بمباشرة أكثر من 3 عساكر في الحالة، وتولي حالات السجن شخصياً', 'التعقيب خلف ضباط المناطق، والسماح للوحدات بأخذ غفوة لا تتجاوز 15 دقيقة، ومباشرة جميع الحالات', 'دعم الوحدات في الحالات العادية فقط، والاكتفاء بمراقبة البلاغات دون التدخل في توزيع الأفراد بالميدان'], correct: 0 },
+        { id: 6, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ما الهدف من التأكد من مباشرة العساكر للميدان؟', options: ['ضبط الميدان وضمان سريان العمل والبلاغات بانتظام وتوزيع التغطية ومنع التكدس أو الغفوات الطويلة', 'حصر أعداد المتواجدين لرفع كشوفات الحضور فقط دون التدخل في توزيعهم على البلاغات أو المواقع', 'توجيه جميع الوحدات المتواجدة إلى موقع واحد لضمان الكثافة العددية في كل بلاغ', 'إعفاء الضباط من مباشرة الحالات الميدانية والاكتفاء بالمراقبة من المركز'], correct: 0 },
+        { id: 7, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'عند ضبط مخالف يجب على الضابط أولاً:', options: ['ترك المخالف يغادر', 'أخذ معلوماته بدون تحقق', 'التأكد من هويته', 'الانتظار لحين وصول ضابط آخر'], correct: 2 },
+        { id: 8, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'وجود أكثر من دورية في نفس الموقع (تنويه: لا يوجد حالة في الموقع) يؤدي إلى:', options: ['تنظيم العمل', 'تكدس وإرباك في الموقع', 'سرعة الإنجاز', 'زيادة الأمن'], correct: 1 },
+        { id: 9, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ما الإجراء المترتب على استغلال الضابط لصلاحياته أو نفوذه لتحقيق مصالح شخصية؟', options: ['يُعد مخالفة صريحة لتعليمات الانضباط ويعرّض صاحبه للمساءلة من الشؤون العسكرية', 'يُسمح به بشكل محدود خارج أوقات الذروة بشرط عدم الإضرار بسير العمل الميداني', 'يُكتفى بتنبيه شفوي من القائد المباشر دون رفع أي تقرير للشؤون العسكرية', 'يُعد تصرفاً نظامياً متى ما كان الهدف منه تسريع إنهاء المعاملات الخاصة بالزملاء'], correct: 0 },
+        { id: 10, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'واجب الضابط تجاه الوحدات التابعة له هو:', options: ['متابعتها والتعقيب خلفها لضمان سريان العمل ومنع التكدس', 'مراقبة مواقعها عن بُعد والاكتفاء بالتقارير المرفوعة نهاية المهمة', 'توجيهها لمباشرة جميع الحالات معاً لتسريع إنهاء البلاغات الميدانية', 'منحها حرية التصرف الميداني الكامل دون التدخل في توزيعها'], correct: 0 },
+
+        // القسم 2: الدورات السابقة (8 أسئلة = 15 درجة)
         { id: 11, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'يمنع في حال تفعيل الدورات اختيار موجة مخالفة عن الموجات الرئيسية المحددة مثال (4.1 و 6.1) ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
         { id: 12, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'أثناء تفعيل دورة الاستخبارات يمنع لبس بدلة المواطن ومباشرة الحملة كمخبر ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
         { id: 13, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'لا يسمح بتفعيل دورة قوة المهام والواجبات الخاصة وترك التوجيهات الأساسية شاغرة ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
         { id: 14, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'أثناء تفعيل دورة المهام والواجبات الخاصة في حال استلامك مهام رعد أو شهاب 3 تكون عليك نفس مهام سين وجيم 10 ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
-        { id: 15, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'هل يسمح للقوات الخاصة (S.W.A.T) مرافقة موكب نقل السجون وتأمين الحماية له ؟', options: ['غير صحيح', 'صحيح'], correct: 0 },
-        { id: 16, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'بعد انتهاء التفاوض يتم :', options: ['توزيع الوحدات وإنذار المجرمين بالمداهمة', 'ترك المجرمين يغادرون الموقع', 'استجواب الرهينة قبل تأمين الموقع', 'انسحاب جميع الدوريات من الموقع'], correct: 0 },
-        { id: 17, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'بعد خروج الرهينة يتم :', options: ['تفتيشها والتأكد من عدم حملها ممنوعات', 'تصويرها لتوثيق الحالة فقط', 'السماح لها بالمغادرة مباشرة', 'أخذ أقوالها فوراً في وسط الاشتباك'], correct: 0 },
+        { id: 15, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'هل يسمح للقوات الخاصة (S.W.A.T) مرافقة موكب نقل السجون وتأمين الحماية له ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
+        { id: 16, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'بعد انتهاء التفاوض يتم :', options: ['ترك المجرمين يغادرون الموقع', 'استجواب الرهينة', 'توزيع الوحدات وإنذار المجرمين بالمداهمة'], correct: 2 },
+        { id: 17, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'بعد خروج الرهينة يتم :', options: ['أخذ أقوالها فوراً', 'تفتيشها والتأكد من عدم حملها ممنوعات', 'السماح لها بالمغادرة مباشرة', 'تصويرها لتوثيق الحالة فقط'], correct: 1 },
         { id: 18, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'أثناء تفعيل دورة خدمات الطرق في حال المركبة مسروقة يمنع السحب من المركبة ونكتفي فقط في تسطيحها ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
+
+        // القسم 3: القسم الميداني (7 أسئلة = 15 درجة)
         { id: 19, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'يمنع منعاً باتاً رفع نداء استغاثة في نقطة تفتيش مهما كان السبب ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
-        { id: 20, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'من واجبات الضابط في نقاط التفتيش:', options: ['متابعة إجراءات التفتيش والتأكد من النظام', 'عدم التدخل', 'ترك العمل للعساكر فقط', 'إغلاق النقطة دون تنسيق مع العمليات'], correct: 0 },
-        { id: 21, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'ما الالتزامات المطلوبة من المتدرب أو الضابط أثناء الإجازة؟', options: ['تمثيل القطاع والامتناع عن أي تصرف أو إساءة لفظية وسلوكية تمس الزملاء أو السمعة', 'إمكانية مناقشة تفاصيل الدورة مع الزملاء خارج الخدمة بشرط عدم نشرها في البث العام', 'الاقتصار على تجنب الإساءة الجسدية مع مرونة التعامل اللفظي خارج نطاق المهام الرسمية', 'عدم الالتزام بالضوابط العسكرية طوال فترة الإجازة'], correct: 0 },
-        { id: 22, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'كيف تتعامل مع مواطن غاضب يرفض التعاون ؟', options: ['ضبط النفس وعدم رد الإساءة مع الاستمرار في الإجراء بلباقة وحزم', 'الاكتفاء بتنبيهه شفوياً والتغاضي عن الإجراء النظامي لإنهاء الموقف', 'الرد عليه بنفس الأسلوب لإثبات هيبة رجل الأمن', 'ترك الموقع وإلغاء البلاغ'], correct: 0 },
-        { id: 23, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'ماذا تفعل إذا اشتكى المواطن من سوء تعامل أحد الأفراد ؟', options: ['حسن الاستماع وتفهم الشكوى ثم محاسبة الفرد بعيداً عن المواطنين', 'مجازاة الفرد وتوبيخه علناً أمام المواطن', 'تجاهل شكوى المواطن وصرفه من الموقع', 'إلقاء القبض على المواطن لمجرد تقديمه الشكوى'], correct: 0 },
-        { id: 24, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'أثناء تفتيش مركبة، بدأ المواطن يرفع صوته عليك، ما ردة فعلك الصحيحة ؟', options: ['الحفاظ على الاحترام المتبادل وضبط النفس وعدم رد الإساءة، والاستمرار في الإجراء بلباقة وهدوء يعكس صورة ممتازة للقطاع', 'إيقاف التفتيش ومطالبته بخفض صوته أولاً بنفس الحدة قبل استكمال أي إجراء أمني', 'الرد عليه بحزم لإسكاته فوراً حتى لا يظن المواطنون المحيطون بضعف موقف رجل الأمن', 'ترك المركبة دون استكمال التفتيش'], correct: 0 },
-        { id: 25, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'كيف تتعامل مع مواطن داخل موقع نداء استغاثة وهو يعيق العمل ؟', options: ['توجيهه بالابتعاد عن موقع الحالة بلباقة واحترام مع ضبط النفس، لضمان سير العمل الميداني دون تعطيل وإظهار القطاع بصورة ممتازة', 'تركه في الموقع وتأجيل مباشرة نداء الاستغاثة حتى يغادر من تلقاء نفسه تفادياً لأي احتكاك', 'استخدام القوة المفرطة فوراً دون توجيه أو إنذار', 'إلغاء نداء الاستغاثة والانسحاب'], correct: 0 },
-        { id: 26, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي العهدة العسكرية مع ذكرها ؟', options: ['المعدات والمركبات المسلمة للعسكري ويجب المحافظة عليها وعدم إهمالها', 'الأسلحة والمركبات الخاصة بالقطاع ويُسمح باستخدامها في الأغراض الشخصية', 'البدلة العسكرية فقط ولا تشمل الأسلحة أو المركبات', 'المعدات الشخصية التي يشتريها الفرد على حسابه'], correct: 0 },
-        { id: 27, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام الشرطة العسكرية ؟', options: ['متابعة الانضباط العسكري ومحاسبة المخالفين للأنظمة والتعليمات داخل القطاع', 'قيادة العمليات الميدانية الهجومية والتفاوض في حالات احتجاز الرهائن', 'تنظيم الإجازات والترقيات الإدارية فقط', 'استقبال طلبات التجنيد للمستجدين فقط'], correct: 0 },
-        { id: 28, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام الشؤون الإدارية ؟', options: ['تنظيم السجلات والملفات والترقيات ومتابعة الشؤون الإدارية والتنظيمية للأفراد', 'التحقيق الميداني في مخالفات الانضباط وإصدار العقوبات العسكرية الفورية الخاصة برتبة رقيب ورقيب أول', 'تدريب المستجدين على الرماية والتكتيكات الميدانية في ميادين التدريب', 'مباشرة السرقات وحالات احتجاز الرهائن فقط'], correct: 0 },
-        { id: 29, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام شؤون التجنيد ؟', options: ['استقبال طلبات الانضمام وفرز المتقدمين وإجراء المقابلات والاختبارات الأولية', 'صرف الإجازات المستحقة لرتبة جندي وجندي أول فقط', 'متابعة الإجازات الخارجية للعسكر للتأكد من رجوعهم بعد الإجازة', 'قيادة الدوريات في الطرق السريعة'], correct: 0 },
-        { id: 30, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'هل يجب على الضابط الحصول على إحدى المسؤوليات وفي حال عدم الحصول على إحداها ماذا يترتب على ذلك؟', options: ['نعم، يجب تولي مسؤولية محددة وفي حال عدم الالتزام بها يُرفع تقرير إداري وتُعاد مراجعة أهليته', 'نعم، ولكن يُعفى الضابط من أي مساءلة إدارية أو تقييم دوري طوال فترة عدم حصوله على مسؤولية', 'لا، تولي المسؤوليات أمر اختياري للضابط ولا يترتب على تركها أي ملاحظات في سجله التقييمي', 'لا، المسؤوليات مخصصة لرتبة لواء فما فوق فقط'], correct: 0 }
+        { id: 20, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'من واجبات الضابط في نقاط التفتيش:', options: ['عدم التدخل', 'متابعة إجراءات التفتيش والتأكد من النظام', 'ترك العمل للعساكر فقط', 'مغادرة النقطة بسرعة'], correct: 1 },
+        { id: 21, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'ما الالتزامات المطلوبة من المتدرب أو الضابط أثناء الإجازة؟', options: ['تمثيل القطاع والامتناع عن أي تصرف أو إساءة لفظية وسلوكية تمس الزملاء أو السمعة', 'التوقف عن تمثيل القطاع مؤقتاً وحصر الالتزام العسكري داخل أوقات الدوام الرسمي فقط', 'إمكانية مناقشة تفاصيل الدورة مع الزملاء خارج الخدمة بشرط عدم نشرها في البث العام', 'الاقتصار على تجنب الإساءة الجسدية مع مرونة التعامل اللفظي خارج نطاق المهام الرسمية'], correct: 0 },
+        { id: 22, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'كيف تتعامل مع مواطن غاضب يرفض التعاون ؟', options: ['ضبط النفس وعدم رد الإساءة مع الاستمرار في الإجراء بلباقة وحزم', 'إيقاف الإجراء والانسحاب من الموقع مؤقتاً لتجنب الاحتكاك اللفظي', 'رفع نبرة الصوت لإجباره على الامتثال الفوري وفرض هيبة القطاع', 'الاكتفاء بتنبيهه شفوياً والتغاضي عن الإجراء النظامي لإنهاء الموقف'], correct: 0 },
+        { id: 23, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'ماذا تفعل إذا اشتكى المواطن من سوء تعامل أحد الأفراد ؟', options: ['حسن الاستماع وتفهم الشكوى ثم محاسبة الفرد بعيداً عن المواطنين', 'استدعاء الفرد ومواجهته بالمواطن فوراً لإثبات الحياد والشفافية', 'تبرير تصرف الفرد وإغلاق النقاش مباشرة حفاظاً على هيبة القطاع', 'توجيه المواطن لحل الخلاف مع الفرد ودياً خارج إطار القطاع'], correct: 0 },
+        { id: 24, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'أثناء تفتيش مركبة، بدأ المواطن يرفع صوته عليك، ما ردة فعلك الصحيحة ؟', options: ['الحفاظ على الاحترام المتبادل وضبط النفس وعدم رد الإساءة، والاستمرار في الإجراء بلباقة وهدوء يعكس صورة ممتازة للقطاع', 'إيقاف التفتيش ومطالبته بخفض صوته أولاً بنفس الحدة قبل استكمال أي إجراء أمني', 'الرد عليه بحزم لإسكاته فوراً حتى لا يظن المواطنون المحيطون بضعف موقف رجل الأمن', 'التغاضي عن استكمال تفتيش المركبة والاكتفاء بتنبيهه شفوياً لإنهاء الموقف بأسرع وقت'], correct: 0 },
+        { id: 25, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'كيف تتعامل مع مواطن داخل موقع نداء استغاثة وهو يعيق العمل ؟', options: ['توجيهه بالابتعاد عن موقع الحالة بلباقة واحترام مع ضبط النفس، لضمان سير العمل الميداني دون تعطيل وإظهار القطاع بصورة ممتازة', 'استخدام الأسلوب الصارم وإبعاده بالقوة فوراً دون الحاجة لتوضيح السبب لأن الموقع منطقة عمليات', 'تركه في الموقع وتأجيل مباشرة نداء الاستغاثة حتى يغادر من تلقاء نفسه تفادياً لأي احتكاك', 'الدخول معه في نقاش مطوّل داخل موقع الحالة لإقناعه بوجهة نظر القطاع قبل مباشرة البلاغ'], correct: 0 },
+
+        // القسم 4: القسم العام (5 أسئلة = 15 درجة)
+        { id: 26, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي العهدة العسكرية مع ذكرها ؟', options: ['الأسلحة والمركبات الخاصة بالقطاع ويُسمح باستخدامها في الأغراض الشخصية', 'المكافآت المالية التي تُصرف للوحدات بعد انتهاء الحملات الأمنية الكبرى', 'الصلاحيات الإدارية الممنوحة للضابط ويحق له التنازل عنها لأي فرد', 'المعدات والمركبات المسلمة للعسكري ويجب المحافظة عليها وعدم إهمالها'], correct: 3 },
+        { id: 27, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام الشرطة العسكرية ؟', options: ['متابعة الانضباط العسكري ومحاسبة المخالفين للأنظمة والتعليمات داخل القطاع', 'مباشرة جميع بلاغات المواطنين والسرقات خارج نطاق المقرات العسكرية', 'توزيع التعيينات والترقيات الإدارية واعتماد ملفات المتقدمين الجدد', 'قيادة العمليات الميدانية الهجومية والتفاوض في حالات احتجاز الرهائن'], correct: 0 },
+        { id: 28, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام الشؤون الإدارية ؟', options: ['تنظيم السجلات والملفات والترقيات ومتابعة الشؤون الإدارية', 'التأكد من عدم أخذ إجازة طويلة وصرف المستحقات المالية للأفراد', 'التحقيق الميداني في مخالفات الانضباط وإصدار العقوبات العسكرية الفورية الخاصة برتبة رقيب ورقيب أول', 'تدريب المستجدين على الرماية والتكتيكات الميدانية في ميادين التدريب'], correct: 0 },
+        { id: 29, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام شؤون التجنيد ؟', options: ['استقبال طلبات الانضمام وفرز المتقدمين وإجراء المقابلات والاختبارات الأولية', 'متابعة الإجازات الخارجية للعسكر للتأكد من رجوعهم بعد الإجازة', 'إدارة العهدة العسكرية وصيانة مركبات القطاع وتوزيع التجهيزات الميدانية', 'صرف الإجازات المستحقة لرتبة جندي وجندي أول'], correct: 0 },
+        { id: 30, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'هل يجب على الضابط الحصول على إحدى المسؤوليات وفي حال عدم الحصول على إحداها ماذا يترتب على ذلك؟', options: ['لا، تولي المسؤوليات أمر اختياري للضابط ولا يترتب على تركها أي ملاحظات في سجله التقييمي', 'نعم، يجب تولي مسؤولية محددة وفي حال عدم الالتزام بها يُرفع تقرير إداري وتُعاد مراجعة أهليته', 'نعم، ولكن يُعفى الضابط من أي مساءلة إدارية أو تقييم دوري طوال فترة عدم حصوله على مسؤولية', 'لا، تُسند المسؤوليات للأفراد المستجدين فقط ويقتصر دور الضابط على المراقبة العامة دون تكليف'], correct: 1 }
       ];
 
       function createDefaultCandidates(count) {
@@ -1077,17 +1114,15 @@
       function formatScore(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
 
       function computeCandidateMetrics(c) {
-        // Theory out of 60 (15 per section), Practical out of 40 (10 per section), Lead is Bonus.
         const theorySum = clampNum(c.t1, 0, 15) + clampNum(c.t2, 0, 15) + clampNum(c.t3, 0, 15) + clampNum(c.t4, 0, 15);
         const pracSum = clampNum(c.p1, 0, 10) + clampNum(c.p2, 0, 10) + clampNum(c.p3, 0, 10) + clampNum(c.p4, 0, 10);
-        const leadScore = clampNum(c.lead, 0, 20); // Bonus
-        const totalBase = theorySum + pracSum; 
-        const totalWithBonus = totalBase + leadScore;
-        
+        const leadScore = clampNum(c.lead, 0, 20); // بونص
+        const totalWithBonus = theorySum + pracSum + leadScore;
+
         let isPass = totalWithBonus >= appState.passThreshold;
         if (c.manualStatus === 'pass') isPass = true;
         if (c.manualStatus === 'fail') isPass = false;
-        
+
         return { theorySum, pracSum, leadScore, total: totalWithBonus, isPass };
       }
 
@@ -1095,17 +1130,15 @@
         const totalCount = appState.candidates.length;
         let passCount = 0, failCount = 0, sumTotal = 0;
         let maxScore = totalCount > 0 ? -Infinity : 0;
-        let minScore = totalCount > 0 ? Infinity : 0;
 
         appState.candidates.forEach(function (c) {
           const m = computeCandidateMetrics(c);
           if (m.isPass) passCount++; else failCount++;
           sumTotal += m.total;
           if (m.total > maxScore) maxScore = m.total;
-          if (m.total < minScore) minScore = m.total;
         });
 
-        if (totalCount === 0) { maxScore = 0; minScore = 0; }
+        if (totalCount === 0) maxScore = 0;
         const avgScore = totalCount > 0 ? (sumTotal / totalCount) : 0;
         const passRate = totalCount > 0 ? ((passCount / totalCount) * 100) : 0;
         const failRate = totalCount > 0 ? ((failCount / totalCount) * 100) : 0;
@@ -1123,12 +1156,12 @@
         document.getElementById('tblFailPct').textContent = failRate.toFixed(1) + '%';
 
         const ring = document.getElementById('kpiPassRing');
-        if (ring) { ring.setAttribute('stroke-dasharray', ((passRate / 100) * 88).toFixed(1) + ' 88'); }
+        if (ring) ring.setAttribute('stroke-dasharray', ((passRate / 100) * 88).toFixed(1) + ' 88');
         populateDiscordCandidateSelect();
       }
 
       function getStatusBadgeHTML(isPass) {
-        return isPass 
+        return isPass
           ? '<span class="status-badge status-pass" title="اضغط لتبديل الحالة يدوياً"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#22c55e"/><path d="M7.5 12.5L10.5 15.5L16.5 9" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ناجح</span></span>'
           : '<span class="status-badge status-fail" title="اضغط لتبديل الحالة يدوياً"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#ef4444"/><path d="M15 9L9 15M9 9L15 15" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></svg><span>راسب</span></span>';
       }
@@ -1161,10 +1194,40 @@
         saveState();
       }
 
+      // Sync from Google Sheets Web App
+      async function syncFromGoogleSheet(showNotice) {
+        if (!SHEET_WEB_APP_URL || !SHEET_WEB_APP_URL.startsWith("http")) {
+          if (showNotice) showToast("⚠️ لم يتم إضافة رابط Web App في الكود بعد");
+          return;
+        }
+        try {
+          if (showNotice) showToast("⏳ جاري جلب الدرجات والاعتمادات من Google Sheets...");
+          const res = await fetch(SHEET_WEB_APP_URL);
+          const result = await res.json();
+          if (result.ok && Array.isArray(result.candidates) && result.candidates.length > 0) {
+            appState.candidates = result.candidates.map((c, idx) => ({
+              id: 'sheet_' + idx,
+              rank: c.rank || 'رئيس رقباء',
+              name: c.name || '.............................',
+              t1: Number(c.t1) || 0, t2: Number(c.t2) || 0, t3: Number(c.t3) || 0, t4: Number(c.t4) || 0,
+              p1: Number(c.p1) || 0, p2: Number(c.p2) || 0, p3: Number(c.p3) || 0, p4: Number(c.p4) || 0,
+              lead: Number(c.lead) || 0,
+              manualStatus: c.manualStatus || null
+            }));
+            renderTable();
+            if (showNotice) showToast("✅ تم تحديث الجدول من قاعدة البيانات بنجاح");
+          }
+        } catch (err) {
+          if (showNotice) showToast("⚠️ تعذر الاتصال بـ Google Sheets");
+        }
+      }
+
+      document.getElementById('btnSyncSheet').addEventListener('click', () => syncFromGoogleSheet(true));
+
       // Security: Admin Unlock
-      document.getElementById('unlockAdminBtn').addEventListener('click', function() {
+      document.getElementById('unlockAdminBtn').addEventListener('click', function () {
         const pin = prompt('أدخل الرمز السري للجنة ترشيح الضباط:');
-        if (pin === '010') { // يمكن تغييره
+        if (pin === '010') {
           document.getElementById('tabBtnAdmin').style.display = 'inline-flex';
           document.getElementById('adminSecureArea').style.display = 'grid';
           document.getElementById('unlockAdminBtn').style.display = 'none';
@@ -1185,7 +1248,7 @@
           updateDiscordPreview();
         }
       }
-      tabButtons.forEach(btn => btn.addEventListener('click', () => { if(btn.dataset.target) switchTab(btn.dataset.target); }));
+      tabButtons.forEach(btn => btn.addEventListener('click', () => { if (btn.dataset.target) switchTab(btn.dataset.target); }));
 
       // Table events
       tbody.addEventListener('input', function (e) {
@@ -1197,7 +1260,7 @@
         if (field === 'rank' || field === 'name') { appState.candidates[idx][field] = target.value; saveState(); populateDiscordCandidateSelect(); return; }
         appState.candidates[idx][field] = clampNum(target.value, 0, parseFloat(target.dataset.max || '15'));
         appState.candidates[idx].manualStatus = null;
-        renderTable(); // Re-render for simplicity and accuracy
+        renderTable();
       });
 
       tbody.addEventListener('click', function (e) {
@@ -1226,6 +1289,48 @@
       });
       passThresholdInput.addEventListener('input', function () {
         appState.passThreshold = clampNum(passThresholdInput.value, 0, 100); appState.candidates.forEach(c => c.manualStatus = null); renderTable();
+      });
+
+      // Load Sheriff Roster
+      document.getElementById('btnLoadSheriffData').addEventListener('click', function () {
+        const sheriffRecords = [
+          { name: 'هاني الحربي [P-010]', t1: 15, t2: 15, t3: 13.5, t4: 13.5, p1: 9, p2: 9, p3: 8, p4: 9, lead: 18 },
+          { name: 'عبدالعزيز غالب [P-255]', t1: 15, t2: 15, t3: 13.5, t4: 13.5, p1: 9, p2: 8, p3: 9, p4: 8, lead: 18 },
+          { name: 'محماس بن هادي [P-158]', t1: 13.5, t2: 13.5, t3: 12, t4: 13.5, p1: 8, p2: 8, p3: 8, p4: 8, lead: 17 },
+          { name: 'سلطان السلطان [P-015]', t1: 13.5, t2: 15, t3: 13.5, t4: 13.5, p1: 9, p2: 9, p3: 9, p4: 9, lead: 18 },
+          { name: 'صفوان الدواسر [P-016]', t1: 12, t2: 13.5, t3: 12, t4: 13.5, p1: 9, p2: 9, p3: 8, p4: 8, lead: 18 },
+          { name: 'عبدالله عبدالرحمن [P-017]', t1: 15, t2: 15, t3: 13.5, t4: 15, p1: 10, p2: 9, p3: 10, p4: 9, lead: 19 },
+          { name: 'صالح العباسي [P-019]', t1: 12, t2: 13.5, t3: 12, t4: 12, p1: 8, p2: 8, p3: 8, p4: 9, lead: 17 },
+          { name: 'شداد بن سداح [P-021]', t1: 12, t2: 10.5, t3: 12, t4: 12, p1: 8, p2: 8, p3: 8, p4: 8, lead: 16 },
+          { name: 'حمزة حامد [P-022]', t1: 15, t2: 13.5, t3: 13.5, t4: 13.5, p1: 9, p2: 10, p3: 9, p4: 9, lead: 19 },
+          { name: 'جلود العنزي [P-027]', t1: 13.5, t2: 13.5, t3: 13.5, t4: 13.5, p1: 9, p2: 9, p3: 8, p4: 9, lead: 18 }
+        ];
+        appState.passThreshold = 60;
+        passThresholdInput.value = '60';
+        appState.candidates = sheriffRecords.map((r, idx) => ({
+          id: 'sheriff_' + idx, rank: 'رئيس رقباء', name: r.name,
+          t1: r.t1, t2: r.t2, t3: r.t3, t4: r.t4, p1: r.p1, p2: r.p2, p3: r.p3, p4: r.p4, lead: r.lead, manualStatus: null
+        }));
+        renderTable();
+        showToast('تم استيراد مرشحي قطاع الشيرف بنجاح');
+      });
+
+      document.getElementById('btnZeroScores').addEventListener('click', function () {
+        appState.candidates = createDefaultCandidates(13);
+        renderTable();
+        showToast('تم تصفير جميع الدرجات');
+      });
+
+      // Logo Upload
+      const logoTrigger = document.getElementById('logoTrigger');
+      const logoFileInput = document.getElementById('logoFileInput');
+      logoTrigger.addEventListener('click', () => logoFileInput.click());
+      logoFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => { if (ev.target && ev.target.result) { document.getElementById('officialLogoImg').src = ev.target.result; showToast('تم تحديث الشعار'); } };
+        reader.readAsDataURL(file);
       });
 
       // Export & Print
@@ -1297,7 +1402,7 @@
 
         examSession = { active: true, name, code, rank: document.getElementById('examCandRank').value.trim(), warnings: 0, secondsLeft: (parseInt(document.getElementById('adminExamMinutesInput').value, 10) || 20) * 60, timerInterval: null, answers: {}, shuffledMap: {} };
         EXAM_QUESTIONS.forEach(qItem => { examSession.shuffledMap[qItem.id] = shuffleArray(qItem.options.map((t, idx) => ({ text: t, origIdx: idx }))); });
-        
+
         document.getElementById('examTimerDisplay').textContent = formatTimer(examSession.secondsLeft);
         document.getElementById('examWarningsDisplay').textContent = '0 / 3';
         examSession.timerInterval = setInterval(() => {
@@ -1312,12 +1417,11 @@
         renderExamQuestions('ALL'); showToast('بدأ الاختبار — بالتوفيق!');
       });
 
-      function submitActiveExam(autoTimedOut) {
+      async function submitActiveExam(autoTimedOut) {
         examSession.active = false; clearInterval(examSession.timerInterval);
         const secTotals = { t1: 0, t2: 0, t3: 0, t4: 0 }, secCorrect = { t1: 0, t2: 0, t3: 0, t4: 0 };
         EXAM_QUESTIONS.forEach(qItem => { secTotals[qItem.section]++; if (examSession.answers[qItem.id] === qItem.correct) secCorrect[qItem.section]++; });
-        
-        // حساب الدرجة: كل قسم 15 درجة
+
         const scoreT1 = Math.round(((secCorrect.t1 / secTotals.t1) * 15) * 2) / 2;
         const scoreT2 = Math.round(((secCorrect.t2 / secTotals.t2) * 15) * 2) / 2;
         const scoreT3 = Math.round(((secCorrect.t3 / secTotals.t3) * 15) * 2) / 2;
@@ -1334,6 +1438,36 @@
           Object.assign(appState.candidates[targetIdx], { rank: examSession.rank, name: fullNameAndCode, t1: scoreT1, t2: scoreT2, t3: scoreT3, t4: scoreT4, manualStatus: null });
         }
         renderTable();
+
+        // إرسال النتيجة تلقائياً إلى Google Sheets وإلى Discord Webhook
+        if (SHEET_WEB_APP_URL && SHEET_WEB_APP_URL.startsWith("http")) {
+          fetch(SHEET_WEB_APP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "theory", name: examSession.name, code: examSession.code, t1: scoreT1, t2: scoreT2, t3: scoreT3, t4: scoreT4 })
+          }).catch(() => {});
+        }
+
+        if (THEORY_WEBHOOK_URL && THEORY_WEBHOOK_URL.startsWith("http")) {
+          fetch(THEORY_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: "نظام اختبارات ترشيح الضباط",
+              embeds: [{
+                title: "📘 تقرير نتيجة الاختبار النظري (60 درجة)",
+                description: `تم تصحيح الاختبار آلياً وترحيله لقاعدة البيانات.\n**DATA|name=${examSession.name}|code=${examSession.code}|s1=${scoreT1}|s2=${scoreT2}|s3=${scoreT3}|s4=${scoreT4}**`,
+                color: 3447003,
+                fields: [
+                  { name: "👤 المرشح", value: `\`${fullNameAndCode}\``, inline: true },
+                  { name: "🏆 المجموع النظري", value: `**${formatScore(totalTheory)} / 60**`, inline: true },
+                  { name: "📊 تفاصيل الأقسام", value: `مستند: ${scoreT1} | دورات: ${scoreT2} | ميداني: ${scoreT3} | عام: ${scoreT4}`, inline: false }
+                ]
+              }]
+            })
+          }).catch(() => {});
+        }
 
         document.getElementById('resCandHeader').textContent = (autoTimedOut ? '⏰ انتهى الوقت — ' : '🎖️ ') + 'النتيجة: ' + fullNameAndCode;
         document.getElementById('resScoreT1').textContent = formatScore(scoreT1) + ' / 15';
@@ -1375,7 +1509,7 @@
 
       function buildDiscordEmbedText() {
         const c = appState.candidates[parseInt(discordCandSelect.value || '0', 10) || 0]; if (!c) return '';
-        const m = computeCandidateMetrics(c); const stage = discordStageType.value; const approver = discordApproverInput.value.trim() || '[P-012] هاني الحربي';
+        const m = computeCandidateMetrics(c); const stage = discordStageType.value; const approver = discordApproverInput.value.trim() || '[P-010] هاني الحربي';
         let cleanName = c.name || 'هاني الحربي', cleanCode = 'P-010';
         const bMatch = cleanName.match(/\[([^\]]+)\]/);
         if (bMatch) { cleanCode = bMatch[1].trim(); cleanName = cleanName.replace(/\[[^\]]+\]/, '').trim(); }
@@ -1384,31 +1518,37 @@
 
         if (stage === 'practical') {
           return `🎖️ **مجتاز الاختبار العملي — ترشيح الضباط**
-👤 **المرشح:** ${cleanName}   🎖️ **الكود:** ${cleanCode}   🏆 **الدرجة:** ${formatScore(m.pracSum)} / 40\n
+👤 **المرشح:** ${cleanName}   🎖️ **الكود:** ${cleanCode}   🏆 **الدرجة:** ${formatScore(m.pracSum)} / 40
+
 📊 **تفصيل الدرجات:**
-• قسم الانضباط: ${formatScore(c.p1)} / 10
-• قسم الميدان: ${formatScore(c.p2)} / 10
-• قسم العام: ${formatScore(c.p3)} / 10
-• قسم التفاوض: ${formatScore(c.p4)} / 10\n
+- قسم الانضباط: ${formatScore(c.p1)} / 10
+- قسم الميدان: ${formatScore(c.p2)} / 10
+- قسم العام: ${formatScore(c.p3)} / 10
+- قسم التفاوض: ${formatScore(c.p4)} / 10
+
 ✅ **اعتماد بواسطة:** ${approver}
 📁 بانتظار الاعتماد الشامل بالديسكورد.`;
         } else if (stage === 'theory') {
           return `📘 **مجتاز الاختبار النظري — ترشيح الضباط**
-👤 **المرشح:** ${cleanName}   🎖️ **الكود:** ${cleanCode}   🏆 **الدرجة:** ${formatScore(m.theorySum)} / 60\n
+👤 **المرشح:** ${cleanName}   🎖️ **الكود:** ${cleanCode}   🏆 **الدرجة:** ${formatScore(m.theorySum)} / 60
+
 📊 **تفصيل الدرجات:**
-• مستند الدورة: ${formatScore(c.t1)} / 15
-• الدورات السابقة: ${formatScore(c.t2)} / 15
-• القسم الميداني: ${formatScore(c.t3)} / 15
-• القسم العام: ${formatScore(c.t4)} / 15\n
+- مستند الدورة: ${formatScore(c.t1)} / 15
+- الدورات السابقة: ${formatScore(c.t2)} / 15
+- القسم الميداني: ${formatScore(c.t3)} / 15
+- القسم العام: ${formatScore(c.t4)} / 15
+
 ✅ **اعتماد بواسطة:** ${approver}
 📁 بانتظار الاعتماد الشامل بالديسكورد.`;
         } else {
           return `🏆 **الاعتماد النهائي الشامل — دورة ترشيح الضباط (${c.rank})**
-👤 **المرشح:** ${cleanName}   🎖️ **الكود:** ${cleanCode}   🏆 **المجموع:** ${formatScore(m.total)} / 100 ${c.lead > 0 ? '(+بونص)' : ''} (${m.isPass ? 'ناجح ✅' : 'راسب ❌'})\n
+👤 **المرشح:** ${cleanName}   🎖️ **الكود:** ${cleanCode}   🏆 **المجموع:** ${formatScore(m.total)} / 100 ${c.lead > 0 ? '(+بونص)' : ''} (${m.isPass ? 'ناجح ✅' : 'راسب ❌'})
+
 📊 **تفصيل المجموع:**
-• مجموع النظري: ${formatScore(m.theorySum)} / 60
-• مجموع العملي: ${formatScore(m.pracSum)} / 40
-• التقييم القيادي (بونص): ${formatScore(m.leadScore)} / 20\n
+- مجموع النظري: ${formatScore(m.theorySum)} / 60
+- مجموع العملي: ${formatScore(m.pracSum)} / 40
+- التقييم القيادي (بونص): ${formatScore(m.leadScore)} / 20
+
 🏅 **اعتماد نهائي وإغلاق للملف بواسطة:** ${approver}`;
         }
       }
@@ -1440,7 +1580,12 @@
         });
       }
 
-      loadState(); renderTable(); renderAdminQuestionBank(); updateDiscordPreview();
+      loadState();
+      renderTable();
+      renderAdminQuestionBank();
+      updateDiscordPreview();
+      syncFromGoogleSheet(false);
+      setInterval(() => syncFromGoogleSheet(false), 30000);
     })();
   </script>
 </body>
