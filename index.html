@@ -428,8 +428,21 @@
       transition: background 0.15s, box-shadow 0.15s;
       cursor: text;
       min-width: 24px;
+    }
+
+    /* العناوين والتواقيع الخارجية فقط */
+    .top-banner [contenteditable="true"],
+    .panel-header [contenteditable="true"],
+    .bottom-footer [contenteditable="true"] {
       display: inline-block;
     }
+
+    /* رؤوس وخلايا الجدول تبقى بنظام الجدول الطبيعي */
+    table.score-table th[contenteditable="true"],
+    table.score-table td[contenteditable="true"] {
+      display: table-cell;
+    }
+
     [contenteditable="true"]:hover { background: rgba(255, 255, 255, 0.08); }
     [contenteditable="true"]:focus {
       background: rgba(255, 255, 255, 0.15);
