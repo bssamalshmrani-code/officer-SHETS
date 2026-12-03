@@ -22,6 +22,7 @@
       --red-badge-text: #9e1f28;
       --table-sum-bg: #dde6f0;
       --table-border: #c5ced9;
+      --num-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
     }
 
     * {
@@ -39,6 +40,25 @@
       min-height: 100vh;
       padding: 12px;
       direction: rtl;
+    }
+
+    /* فرض الأرقام الإنجليزية القياسية في كل عناصر الأرقام */
+    .en-num,
+    .cell-input-num,
+    .col-num,
+    .col-sum,
+    .col-final-score,
+    .kpi-val,
+    .kpi-mini-val,
+    .pct-cell,
+    .timer-val,
+    #tblPassCount,
+    #tblFailCount,
+    #passThresholdInput {
+      font-family: var(--num-font) !important;
+      font-variant-numeric: tabular-nums lining-nums !important;
+      direction: ltr !important;
+      unicode-bidi: isolate;
     }
 
     /* Top Platform Mode Switcher Tabs */
@@ -510,7 +530,7 @@
 
     .cell-input-num {
       width: 48px; border: none; background: transparent; text-align: center;
-      font-family: inherit; font-size: 13px; font-weight: 700; color: #111827;
+      font-size: 13px; font-weight: 700; color: #111827;
       outline: none; padding: 2px; border-radius: 3px; -moz-appearance: textfield;
     }
     .cell-input-num::-webkit-outer-spin-button,
@@ -690,8 +710,8 @@
         <button type="button" class="btn btn-navy" id="btnRemoveRow" title="حذف آخر صف في الجدول"><span>- حذف آخر صف</span></button>
         <div class="pass-input-wrap" title="حدد الدرجة الصغرى للاجتياز من 100">
           <span>درجة الاجتياز:</span>
-          <input type="number" id="passThresholdInput" min="0" max="100" value="60" />
-          <button type="button" class="btn btn-navy" id="btnSetPass60" style="padding: 2px 7px; font-size: 11.5px;">60%</button>
+          <input type="text" inputmode="decimal" lang="en" dir="ltr" id="passThresholdInput" value="60" />
+          <button type="button" class="btn btn-navy en-num" id="btnSetPass60" style="padding: 2px 7px; font-size: 11.5px;">60%</button>
         </div>
       </div>
       <div class="control-group">
@@ -740,7 +760,7 @@
               <div class="meta-box-header" contenteditable="true" id="editCountryHeader">المملكة العربية السعودية</div>
               <div class="meta-row">
                 <span class="meta-label">رقم الدورة:</span>
-                <span class="meta-val" contenteditable="true" id="editCourseCode">TR-2026/01</span>
+                <span class="meta-val en-num" contenteditable="true" id="editCourseCode">TR-2026/01</span>
               </div>
               <div class="meta-row">
                 <span class="meta-label">تاريخ الرصد:</span>
@@ -802,25 +822,25 @@
                 <div class="kpi-icon-box">
                   <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M4 8L12 4L20 8L18 11H6L4 8Z" fill="#e5c378"/><circle cx="12" cy="14" r="3.2" fill="#e5c378"/><path d="M6 21C6 18.2 8.7 17 12 17C15.3 17 18 18.2 18 21" stroke="#e5c378" stroke-width="2" stroke-linecap="round"/></svg>
                 </div>
-                <div class="kpi-info"><div class="kpi-label">إجمالي المرشحين</div><div class="kpi-val val-gold" id="kpiTotalCount">13</div></div>
+                <div class="kpi-info"><div class="kpi-label">إجمالي المرشحين</div><div class="kpi-val val-gold en-num" id="kpiTotalCount">13</div></div>
               </div>
               <div class="kpi-card-wide kpi-green">
                 <div class="kpi-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#4ade80"/><path d="M8 12.5L10.8 15.3L16.2 9.5" stroke="#14532d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-                <div class="kpi-info"><div class="kpi-label">عدد المجتازين</div><div class="kpi-val val-green" id="kpiPassCount">0</div></div>
+                <div class="kpi-info"><div class="kpi-label">عدد المجتازين</div><div class="kpi-val val-green en-num" id="kpiPassCount">0</div></div>
               </div>
               <div class="kpi-card-wide kpi-red">
                 <div class="kpi-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#f87171"/><path d="M15 9L9 15M9 9L15 15" stroke="#450a0a" stroke-width="2.6" stroke-linecap="round"/></svg></div>
-                <div class="kpi-info"><div class="kpi-label">عدد غير المجتازين</div><div class="kpi-val val-red" id="kpiFailCount">0</div></div>
+                <div class="kpi-info"><div class="kpi-label">عدد غير المجتازين</div><div class="kpi-val val-red en-num" id="kpiFailCount">0</div></div>
               </div>
               <div class="kpi-card-wide kpi-navy">
                 <div class="kpi-icon-box">
                   <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#284262" stroke-width="4.2"></circle><circle id="kpiPassRing" cx="18" cy="18" r="14" fill="none" stroke="#34d399" stroke-width="4.2" stroke-dasharray="88 88" stroke-linecap="round" transform="rotate(-90 18 18)"></circle></svg>
                 </div>
-                <div class="kpi-info"><div class="kpi-label">نسبة الاجتياز العامة</div><div class="kpi-val val-green" id="kpiPassRate">0.0%</div></div>
+                <div class="kpi-info"><div class="kpi-label">نسبة الاجتياز العامة</div><div class="kpi-val val-green en-num" id="kpiPassRate">0.0%</div></div>
               </div>
               <div class="kpi-mini-grid">
-                <div class="kpi-mini-card"><div class="kpi-mini-info"><div class="kpi-mini-label">متوسط الدرجات</div><div class="kpi-mini-val val-gold" id="kpiAvgScore">0.0</div></div></div>
-                <div class="kpi-mini-card"><div class="kpi-mini-info"><div class="kpi-mini-label">أعلى درجة</div><div class="kpi-mini-val val-gold" id="kpiMaxScore">0.0</div></div></div>
+                <div class="kpi-mini-card"><div class="kpi-mini-info"><div class="kpi-mini-label">متوسط الدرجات</div><div class="kpi-mini-val val-gold en-num" id="kpiAvgScore">0.0</div></div></div>
+                <div class="kpi-mini-card"><div class="kpi-mini-info"><div class="kpi-mini-label">أعلى درجة</div><div class="kpi-mini-val val-gold en-num" id="kpiMaxScore">0.0</div></div></div>
               </div>
               <div class="breakdown-card">
                 <div class="breakdown-header"><span>تفاصيل نسب وتقييم الدورة</span></div>
@@ -835,13 +855,13 @@
                   <tbody>
                     <tr class="row-pass-summary">
                       <td>ناجح (مجتاز)</td>
-                      <td id="tblPassCount">0</td>
-                      <td class="pct-cell" id="tblPassPct">0.0%</td>
+                      <td class="en-num" id="tblPassCount">0</td>
+                      <td class="pct-cell en-num" id="tblPassPct">0.0%</td>
                     </tr>
                     <tr class="row-fail-summary">
                       <td>راسب (غير مجتاز)</td>
-                      <td id="tblFailCount">0</td>
-                      <td class="pct-cell" id="tblFailPct">0.0%</td>
+                      <td class="en-num" id="tblFailCount">0</td>
+                      <td class="pct-cell en-num" id="tblFailPct">0.0%</td>
                     </tr>
                   </tbody>
                 </table>
@@ -872,8 +892,8 @@
           </div>
         </div>
         <div class="exam-status-bar">
-          <div class="timer-box"><span class="timer-label">⏱️ الوقت المتبقي</span><span class="timer-val" id="examTimerDisplay">20:00</span></div>
-          <div class="cheat-box" title="يرصد النظام أي محاولة للخروج من نافذة الاختبار أو النسخ"><span class="timer-label" style="color: #fecaca;">🛡️ مخالفات الأمان</span><span class="timer-val" id="examWarningsDisplay" style="color: #fca5a5; font-size: 17px;">0 / 3</span></div>
+          <div class="timer-box"><span class="timer-label">⏱️ الوقت المتبقي</span><span class="timer-val en-num" id="examTimerDisplay">20:00</span></div>
+          <div class="cheat-box" title="يرصد النظام أي محاولة للخروج من نافذة الاختبار أو النسخ"><span class="timer-label" style="color: #fecaca;">🛡️ مخالفات الأمان</span><span class="timer-val en-num" id="examWarningsDisplay" style="color: #fca5a5; font-size: 17px;">0 / 3</span></div>
         </div>
       </div>
 
@@ -956,14 +976,14 @@
             <h3 style="color: var(--navy-main); font-size: 22px; font-weight: 800; margin-bottom: 4px;" id="resCandHeader">تم استلام وتصحيح الاختبار بنجاح</h3>
             <p style="color: #475569; font-size: 14px; font-weight: 700; margin-bottom: 14px;">تم ترحيل درجات الاختبار النظري آلياً إلى روم الديسكورد وقاعدة البيانات بانتظار اعتماد اللجنة.</p>
             <div class="result-grid">
-              <div class="result-sec-box"><span>مستند الدورة</span><strong id="resScoreT1">0 / 15</strong></div>
-              <div class="result-sec-box"><span>الدورات السابقة</span><strong id="resScoreT2">0 / 15</strong></div>
-              <div class="result-sec-box"><span>القسم الميداني</span><strong id="resScoreT3">0 / 15</strong></div>
-              <div class="result-sec-box"><span>القسم العام</span><strong id="resScoreT4">0 / 15</strong></div>
+              <div class="result-sec-box"><span>مستند الدورة</span><strong class="en-num" id="resScoreT1">0 / 15</strong></div>
+              <div class="result-sec-box"><span>الدورات السابقة</span><strong class="en-num" id="resScoreT2">0 / 15</strong></div>
+              <div class="result-sec-box"><span>القسم الميداني</span><strong class="en-num" id="resScoreT3">0 / 15</strong></div>
+              <div class="result-sec-box"><span>القسم العام</span><strong class="en-num" id="resScoreT4">0 / 15</strong></div>
             </div>
             <div style="background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 18px;">
               <div style="font-size: 14px; color: #334155; font-weight: 700;">مجموع الاختبار النظري المرحّل</div>
-              <div style="font-size: 30px; font-weight: 900; color: var(--navy-main);" id="resTotalTheory">0 / 60</div>
+              <div class="en-num" style="font-size: 30px; font-weight: 900; color: var(--navy-main);" id="resTotalTheory">0 / 60</div>
               <div style="font-size: 12.5px; color: #64748b; margin-top: 4px;" id="resSecurityNote">سجل الأمان: 0 مخالفات</div>
             </div>
             <button type="button" class="btn btn-navy" id="btnNewExamAttempt"><span>🔄 تسجيل مرشح آخر</span></button>
@@ -1012,7 +1032,7 @@
         <div style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
           <div class="form-grid" style="margin-bottom: 0;">
             <div class="form-field"><label>رمز دخول الاختبار للمرشحين:</label><input type="text" id="adminExamPinInput" value="TR-2023" style="direction: ltr; text-align: center;" /></div>
-            <div class="form-field"><label>مدة الاختبار (بالدقائق):</label><input type="number" id="adminExamMinutesInput" value="20" min="5" /></div>
+            <div class="form-field"><label>مدة الاختبار (بالدقائق):</label><input type="text" inputmode="numeric" lang="en" dir="ltr" id="adminExamMinutesInput" value="20" /></div>
           </div>
           <div style="font-size: 12.5px; font-weight: 800; color: var(--navy-main);">بنك الإجابات النموذجية المعتمد للاختبار (30 سؤالاً):</div>
           <div id="adminQuestionBankList" style="max-height: 360px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px;"></div>
@@ -1026,14 +1046,18 @@
   <script>
     (function () {
       const STORAGE_KEY = 'officers_course_dashboard_v4';
-      // رابط تطبيق الويب (Web App URL) الخاص بقاعدة البيانات:
       const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCdvLwKlHmdH_g5oVWJ00SNjVIyUNOhj71TVmKXVCOeL1F31j5OxVK8XgU1P92vLQuaQ/exec";
-      // رابط ويب هوك روم الاختبار النظري لاستقبال النتائج الفورية
       const THEORY_WEBHOOK_URL = "https://discord.com/api/webhooks/1573060575456530514/1i7tdJypxPUhiUwTe8ZJACTnreILO2buqwjM4fSuDSqwEk6FbMsYQVeVoZAPagpl9Nom";
 
-      // =========================================================================
-      // OFFICIAL 30 GRADED QUESTIONS (EXACT ORDER & ANSWER KEY FROM YOUR FORM)
-      // =========================================================================
+      // دالة إجبارية لتحويل أي أرقام عربية هندية أو فارسية إلى أرقام إنجليزية (0-9) دائماً
+      function toEnDigits(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+          .replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+          .replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)])
+          .replace(/٫/g, '.');
+      }
+
       const EXAM_QUESTIONS = [
         // القسم 1: مستند الدورة (10 أسئلة = 15 درجة)
         { id: 1, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ماهو ترشيح الضباط ؟', options: ['هي دورة تاسيسية لتعليم و تدريب الافراد على اتخاذ القرار المناسب في الوقت المناسب', 'هي دورة تأسيسية لتعليم العسكري الرماية و المداهمة و أدارة الوحدات أثناء المداهمات', 'هي تعليم العسكر كيفية المباشرة كضابط', 'هي دورة تاسيسية للمترشحين لرتبة ملازم ل تدريبهم و تاهيلهم للقيادة العسكرية بالشكل الصحيح'], correct: 3 },
@@ -1090,7 +1114,7 @@
 
       function showToast(msg) {
         if (!toastEl) return;
-        toastEl.textContent = msg;
+        toastEl.textContent = toEnDigits(msg);
         toastEl.classList.add('show');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
@@ -1104,19 +1128,26 @@
             const parsed = JSON.parse(raw);
             if (parsed && Array.isArray(parsed.candidates)) {
               appState = Object.assign(appState, parsed);
-              passThresholdInput.value = appState.passThreshold || 60;
+              passThresholdInput.value = toEnDigits(appState.passThreshold || 60);
             }
           }
         } catch (e) {}
       }
 
-      function clampNum(val, min, max) { return Math.min(max, Math.max(min, parseFloat(val) || 0)); }
-      function formatScore(n) { return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+      function clampNum(val, min, max) {
+        const cleaned = toEnDigits(val).replace(/[^0-9.-]/g, '');
+        return Math.min(max, Math.max(min, parseFloat(cleaned) || 0));
+      }
+
+      function formatScore(n) {
+        const num = Number(n) || 0;
+        return toEnDigits(Number.isInteger(num) ? String(num) : num.toFixed(1));
+      }
 
       function computeCandidateMetrics(c) {
         const theorySum = clampNum(c.t1, 0, 15) + clampNum(c.t2, 0, 15) + clampNum(c.t3, 0, 15) + clampNum(c.t4, 0, 15);
         const pracSum = clampNum(c.p1, 0, 10) + clampNum(c.p2, 0, 10) + clampNum(c.p3, 0, 10) + clampNum(c.p4, 0, 10);
-        const leadScore = clampNum(c.lead, 0, 20); // بونص
+        const leadScore = clampNum(c.lead, 0, 20);
         const totalWithBonus = theorySum + pracSum + leadScore;
 
         let isPass = totalWithBonus >= appState.passThreshold;
@@ -1143,17 +1174,17 @@
         const passRate = totalCount > 0 ? ((passCount / totalCount) * 100) : 0;
         const failRate = totalCount > 0 ? ((failCount / totalCount) * 100) : 0;
 
-        document.getElementById('kpiTotalCount').textContent = String(totalCount);
-        document.getElementById('kpiPassCount').textContent = String(passCount);
-        document.getElementById('kpiFailCount').textContent = String(failCount);
-        document.getElementById('kpiPassRate').textContent = passRate.toFixed(1) + '%';
-        document.getElementById('kpiAvgScore').textContent = avgScore.toFixed(1);
-        document.getElementById('kpiMaxScore').textContent = maxScore.toFixed(1);
+        document.getElementById('kpiTotalCount').textContent = toEnDigits(totalCount);
+        document.getElementById('kpiPassCount').textContent = toEnDigits(passCount);
+        document.getElementById('kpiFailCount').textContent = toEnDigits(failCount);
+        document.getElementById('kpiPassRate').textContent = toEnDigits(passRate.toFixed(1) + '%');
+        document.getElementById('kpiAvgScore').textContent = toEnDigits(avgScore.toFixed(1));
+        document.getElementById('kpiMaxScore').textContent = toEnDigits(maxScore.toFixed(1));
 
-        document.getElementById('tblPassCount').textContent = String(passCount);
-        document.getElementById('tblPassPct').textContent = passRate.toFixed(1) + '%';
-        document.getElementById('tblFailCount').textContent = String(failCount);
-        document.getElementById('tblFailPct').textContent = failRate.toFixed(1) + '%';
+        document.getElementById('tblPassCount').textContent = toEnDigits(passCount);
+        document.getElementById('tblPassPct').textContent = toEnDigits(passRate.toFixed(1) + '%');
+        document.getElementById('tblFailCount').textContent = toEnDigits(failCount);
+        document.getElementById('tblFailPct').textContent = toEnDigits(failRate.toFixed(1) + '%');
 
         const ring = document.getElementById('kpiPassRing');
         if (ring) ring.setAttribute('stroke-dasharray', ((passRate / 100) * 88).toFixed(1) + ' 88');
@@ -1166,27 +1197,32 @@
           : '<span class="status-badge status-fail" title="اضغط لتبديل الحالة يدوياً"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#ef4444"/><path d="M15 9L9 15M9 9L15 15" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></svg><span>راسب</span></span>';
       }
 
+      function numCellHTML(field, max, idx, val) {
+        return '<td><input type="text" inputmode="decimal" lang="en" dir="ltr" class="cell-input-num" data-field="' + field + '" data-max="' + max + '" data-idx="' + idx + '" value="' + formatScore(val) + '" /></td>';
+      }
+
       function renderTable() {
         tbody.innerHTML = '';
         appState.candidates.forEach(function (c, idx) {
           const m = computeCandidateMetrics(c);
           const tr = document.createElement('tr');
           tr.setAttribute('data-idx', String(idx));
+          const displayName = toEnDigits(c.name).replace(/"/g, '&quot;');
           tr.innerHTML =
-            '<td class="col-num"><span>' + (idx + 1) + '</span><button class="row-del-btn" data-action="del-row" data-idx="' + idx + '">×</button></td>' +
+            '<td class="col-num en-num"><span>' + toEnDigits(idx + 1) + '</span><button class="row-del-btn" data-action="del-row" data-idx="' + idx + '">×</button></td>' +
             '<td class="col-rank"><input type="text" class="cell-input-text" data-field="rank" data-idx="' + idx + '" value="' + c.rank.replace(/"/g, '&quot;') + '" /></td>' +
-            '<td class="col-name"><input type="text" class="cell-input-text" data-field="name" data-idx="' + idx + '" value="' + c.name.replace(/"/g, '&quot;') + '" placeholder="الاسم والكود..." /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="15" class="cell-input-num" data-field="t1" data-max="15" data-idx="' + idx + '" value="' + c.t1 + '" /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="15" class="cell-input-num" data-field="t2" data-max="15" data-idx="' + idx + '" value="' + c.t2 + '" /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="15" class="cell-input-num" data-field="t3" data-max="15" data-idx="' + idx + '" value="' + c.t3 + '" /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="15" class="cell-input-num" data-field="t4" data-max="15" data-idx="' + idx + '" value="' + c.t4 + '" /></td>' +
-            '<td class="col-sum" id="theorySum_' + idx + '">' + formatScore(m.theorySum) + '</td>' +
-            '<td><input type="number" step="0.5" min="0" max="10" class="cell-input-num" data-field="p1" data-max="10" data-idx="' + idx + '" value="' + c.p1 + '" /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="10" class="cell-input-num" data-field="p2" data-max="10" data-idx="' + idx + '" value="' + c.p2 + '" /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="10" class="cell-input-num" data-field="p3" data-max="10" data-idx="' + idx + '" value="' + c.p3 + '" /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="10" class="cell-input-num" data-field="p4" data-max="10" data-idx="' + idx + '" value="' + c.p4 + '" /></td>' +
-            '<td><input type="number" step="0.5" min="0" max="20" class="cell-input-num" data-field="lead" data-max="20" data-idx="' + idx + '" value="' + c.lead + '" /></td>' +
-            '<td class="col-final-score" id="finalScore_' + idx + '">' + formatScore(m.total) + '</td>' +
+            '<td class="col-name"><input type="text" class="cell-input-text" data-field="name" data-idx="' + idx + '" value="' + displayName + '" placeholder="الاسم والكود..." /></td>' +
+            numCellHTML('t1', 15, idx, c.t1) +
+            numCellHTML('t2', 15, idx, c.t2) +
+            numCellHTML('t3', 15, idx, c.t3) +
+            numCellHTML('t4', 15, idx, c.t4) +
+            '<td class="col-sum en-num" id="theorySum_' + idx + '">' + formatScore(m.theorySum) + '</td>' +
+            numCellHTML('p1', 10, idx, c.p1) +
+            numCellHTML('p2', 10, idx, c.p2) +
+            numCellHTML('p3', 10, idx, c.p3) +
+            numCellHTML('p4', 10, idx, c.p4) +
+            numCellHTML('lead', 20, idx, c.lead) +
+            '<td class="col-final-score en-num" id="finalScore_' + idx + '">' + formatScore(m.total) + '</td>' +
             '<td class="col-status" data-action="toggle-status" data-idx="' + idx + '">' + getStatusBadgeHTML(m.isPass) + '</td>';
           tbody.appendChild(tr);
         });
@@ -1208,10 +1244,10 @@
             appState.candidates = result.candidates.map((c, idx) => ({
               id: 'sheet_' + idx,
               rank: c.rank || 'رئيس رقباء',
-              name: c.name || '.............................',
-              t1: Number(c.t1) || 0, t2: Number(c.t2) || 0, t3: Number(c.t3) || 0, t4: Number(c.t4) || 0,
-              p1: Number(c.p1) || 0, p2: Number(c.p2) || 0, p3: Number(c.p3) || 0, p4: Number(c.p4) || 0,
-              lead: Number(c.lead) || 0,
+              name: toEnDigits(c.name || '.............................'),
+              t1: clampNum(c.t1, 0, 15), t2: clampNum(c.t2, 0, 15), t3: clampNum(c.t3, 0, 15), t4: clampNum(c.t4, 0, 15),
+              p1: clampNum(c.p1, 0, 10), p2: clampNum(c.p2, 0, 10), p3: clampNum(c.p3, 0, 10), p4: clampNum(c.p4, 0, 10),
+              lead: clampNum(c.lead, 0, 20),
               manualStatus: c.manualStatus || null
             }));
             renderTable();
@@ -1226,7 +1262,7 @@
 
       // Security: Admin Unlock
       document.getElementById('unlockAdminBtn').addEventListener('click', function () {
-        const pin = prompt('أدخل الرمز السري للجنة ترشيح الضباط:');
+        const pin = toEnDigits(prompt('أدخل الرمز السري للجنة ترشيح الضباط:') || '');
         if (pin === '010') {
           document.getElementById('tabBtnAdmin').style.display = 'inline-flex';
           document.getElementById('adminSecureArea').style.display = 'grid';
@@ -1250,18 +1286,54 @@
       }
       tabButtons.forEach(btn => btn.addEventListener('click', () => { if (btn.dataset.target) switchTab(btn.dataset.target); }));
 
-      // Table events
+      // Table events (تحويل فوري للأرقام الإنجليزية عند الكتابة أو الخروج من الخلية)
       tbody.addEventListener('input', function (e) {
         const target = e.target;
         if (!target || !target.dataset) return;
         const idx = parseInt(target.dataset.idx, 10);
         const field = target.dataset.field;
         if (isNaN(idx) || !field || !appState.candidates[idx]) return;
-        if (field === 'rank' || field === 'name') { appState.candidates[idx][field] = target.value; saveState(); populateDiscordCandidateSelect(); return; }
-        appState.candidates[idx][field] = clampNum(target.value, 0, parseFloat(target.dataset.max || '15'));
+
+        if (field === 'rank' || field === 'name') {
+          const converted = toEnDigits(target.value);
+          if (target.value !== converted) target.value = converted;
+          appState.candidates[idx][field] = converted;
+          saveState();
+          populateDiscordCandidateSelect();
+          return;
+        }
+
+        // السماح بالكتابة السلسة للكسور العشرية (مثل 13.5) مع تحويل الأرقام العربية لإنجليزية فوراً
+        let rawClean = toEnDigits(target.value).replace(/[^0-9.]/g, '');
+        if (target.value !== rawClean) target.value = rawClean;
+
+        const maxVal = parseFloat(target.dataset.max || '15');
+        const numVal = clampNum(rawClean, 0, maxVal);
+        appState.candidates[idx][field] = numVal;
         appState.candidates[idx].manualStatus = null;
-        renderTable();
+
+        const m = computeCandidateMetrics(appState.candidates[idx]);
+        const tSumEl = document.getElementById('theorySum_' + idx);
+        const fScoreEl = document.getElementById('finalScore_' + idx);
+        const statusCell = target.closest('tr').querySelector('.col-status');
+        if (tSumEl) tSumEl.textContent = formatScore(m.theorySum);
+        if (fScoreEl) fScoreEl.textContent = formatScore(m.total);
+        if (statusCell) statusCell.innerHTML = getStatusBadgeHTML(m.isPass);
+
+        updateKPIs();
+        saveState();
       });
+
+      tbody.addEventListener('blur', function (e) {
+        const target = e.target;
+        if (target && target.classList.contains('cell-input-num')) {
+          const idx = parseInt(target.dataset.idx, 10);
+          const field = target.dataset.field;
+          if (!isNaN(idx) && field && appState.candidates[idx]) {
+            target.value = formatScore(appState.candidates[idx][field]);
+          }
+        }
+      }, true);
 
       tbody.addEventListener('click', function (e) {
         const delBtn = e.target.closest('[data-action="del-row"]');
@@ -1288,7 +1360,10 @@
         appState.passThreshold = 60; passThresholdInput.value = '60'; appState.candidates.forEach(c => c.manualStatus = null); renderTable(); showToast('تم ضبط درجة الاجتياز على 60');
       });
       passThresholdInput.addEventListener('input', function () {
-        appState.passThreshold = clampNum(passThresholdInput.value, 0, 100); appState.candidates.forEach(c => c.manualStatus = null); renderTable();
+        passThresholdInput.value = toEnDigits(passThresholdInput.value).replace(/[^0-9.]/g, '');
+        appState.passThreshold = clampNum(passThresholdInput.value, 0, 100);
+        appState.candidates.forEach(c => c.manualStatus = null);
+        renderTable();
       });
 
       // Load Sheriff Roster
@@ -1339,7 +1414,16 @@
         const rows = [headers.join(',')];
         appState.candidates.forEach((c, i) => {
           const m = computeCandidateMetrics(c);
-          rows.push([i + 1, '"' + c.rank + '"', '"' + c.name + '"', c.t1, c.t2, c.t3, c.t4, m.theorySum, c.p1, c.p2, c.p3, c.p4, c.lead, m.total, m.isPass ? 'ناجح' : 'راسب'].join(','));
+          rows.push([
+            toEnDigits(i + 1),
+            '"' + c.rank + '"',
+            '"' + toEnDigits(c.name) + '"',
+            formatScore(c.t1), formatScore(c.t2), formatScore(c.t3), formatScore(c.t4),
+            formatScore(m.theorySum),
+            formatScore(c.p1), formatScore(c.p2), formatScore(c.p3), formatScore(c.p4),
+            formatScore(c.lead), formatScore(m.total),
+            m.isPass ? 'ناجح' : 'راسب'
+          ].join(','));
         });
         const link = document.createElement('a');
         link.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
@@ -1353,13 +1437,13 @@
       // =========================================================================
       let examSession = { active: false, name: '', code: '', rank: '', warnings: 0, secondsLeft: 1200, timerInterval: null, answers: {}, shuffledMap: {} };
       function shuffleArray(arr) { const copy = arr.slice(); for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
-      function formatTimer(sec) { const m = Math.floor(sec / 60); const s = sec % 60; return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s); }
+      function formatTimer(sec) { const m = Math.floor(sec / 60); const s = sec % 60; return toEnDigits((m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s)); }
 
       document.getElementById('examQuickRoster').addEventListener('change', function (e) {
         if (!e.target.value) return;
         const parts = e.target.value.split('|');
         document.getElementById('examCandName').value = parts[0] || '';
-        document.getElementById('examCandCode').value = parts[1] || '';
+        document.getElementById('examCandCode').value = toEnDigits(parts[1] || '');
       });
 
       function renderExamQuestions(filterSec) {
@@ -1373,7 +1457,7 @@
             optsHtml += `<label class="option-label ${isSelected ? 'selected' : ''}"><input type="radio" name="exam_q_${qItem.id}" data-qid="${qItem.id}" value="${opt.origIdx}" ${isSelected ? 'checked' : ''} /><span>${opt.text}</span></label>`;
           });
           const card = document.createElement('div'); card.className = 'question-card'; card.setAttribute('data-qid', qItem.id);
-          card.innerHTML = `<div class="q-header"><span class="q-num-badge">السؤال ${qItem.id} من 30</span><span class="q-sec-tag">${qItem.sectionName}</span></div><div class="q-title">${qItem.q}</div><div class="options-list">${optsHtml}</div>`;
+          card.innerHTML = `<div class="q-header"><span class="q-num-badge en-num">السؤال ${toEnDigits(qItem.id)} من 30</span><span class="q-sec-tag">${qItem.sectionName}</span></div><div class="q-title">${qItem.q}</div><div class="options-list">${optsHtml}</div>`;
           container.appendChild(card);
         });
       }
@@ -1383,7 +1467,7 @@
         examSession.answers[e.target.dataset.qid] = parseInt(e.target.value, 10);
         e.target.closest('.question-card').querySelectorAll('.option-label').forEach(lbl => lbl.classList.remove('selected'));
         e.target.closest('.option-label').classList.add('selected');
-        document.getElementById('examProgressText').textContent = 'تمت الإجابة على: ' + Object.keys(examSession.answers).length + ' / 30';
+        document.getElementById('examProgressText').textContent = 'تمت الإجابة على: ' + toEnDigits(Object.keys(examSession.answers).length) + ' / 30';
       });
 
       document.querySelectorAll('.sec-pill').forEach(pill => pill.addEventListener('click', function () {
@@ -1393,14 +1477,15 @@
 
       document.getElementById('btnStartExam').addEventListener('click', function () {
         const name = document.getElementById('examCandName').value.trim();
-        const code = document.getElementById('examCandCode').value.trim();
-        const pin = document.getElementById('examAccessPin').value.trim();
-        const expectedPin = (document.getElementById('adminExamPinInput').value || 'TR-2023').trim();
+        const code = toEnDigits(document.getElementById('examCandCode').value.trim());
+        const pin = toEnDigits(document.getElementById('examAccessPin').value.trim());
+        const expectedPin = toEnDigits((document.getElementById('adminExamPinInput').value || 'TR-2023').trim());
 
         if (!name || !code) return showToast('يرجى إدخال الاسم والكود العسكري أولاً');
         if (pin !== expectedPin) return showToast('رمز الدخول غير صحيح');
 
-        examSession = { active: true, name, code, rank: document.getElementById('examCandRank').value.trim(), warnings: 0, secondsLeft: (parseInt(document.getElementById('adminExamMinutesInput').value, 10) || 20) * 60, timerInterval: null, answers: {}, shuffledMap: {} };
+        const mins = parseInt(toEnDigits(document.getElementById('adminExamMinutesInput').value), 10) || 20;
+        examSession = { active: true, name, code, rank: document.getElementById('examCandRank').value.trim(), warnings: 0, secondsLeft: mins * 60, timerInterval: null, answers: {}, shuffledMap: {} };
         EXAM_QUESTIONS.forEach(qItem => { examSession.shuffledMap[qItem.id] = shuffleArray(qItem.options.map((t, idx) => ({ text: t, origIdx: idx }))); });
 
         document.getElementById('examTimerDisplay').textContent = formatTimer(examSession.secondsLeft);
@@ -1428,7 +1513,7 @@
         const scoreT4 = Math.round(((secCorrect.t4 / secTotals.t4) * 15) * 2) / 2;
         const totalTheory = scoreT1 + scoreT2 + scoreT3 + scoreT4;
 
-        const fullNameAndCode = examSession.name + ' [' + examSession.code + ']';
+        const fullNameAndCode = examSession.name + ' [' + toEnDigits(examSession.code) + ']';
         let targetIdx = appState.candidates.findIndex(c => c.name.indexOf(examSession.code) !== -1 || c.name.indexOf(examSession.name) !== -1);
         if (targetIdx === -1) targetIdx = appState.candidates.findIndex(c => c.name.indexOf('.....') !== -1);
         if (targetIdx === -1) {
@@ -1439,13 +1524,12 @@
         }
         renderTable();
 
-        // إرسال النتيجة تلقائياً إلى Google Sheets وإلى Discord Webhook
         if (SHEET_WEB_APP_URL && SHEET_WEB_APP_URL.startsWith("http")) {
           fetch(SHEET_WEB_APP_URL, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "theory", name: examSession.name, code: examSession.code, t1: scoreT1, t2: scoreT2, t3: scoreT3, t4: scoreT4 })
+            body: JSON.stringify({ action: "theory", name: examSession.name, code: toEnDigits(examSession.code), t1: scoreT1, t2: scoreT2, t3: scoreT3, t4: scoreT4 })
           }).catch(() => {});
         }
 
@@ -1457,12 +1541,12 @@
               username: "نظام اختبارات ترشيح الضباط",
               embeds: [{
                 title: "📘 تقرير نتيجة الاختبار النظري (60 درجة)",
-                description: `تم تصحيح الاختبار آلياً وترحيله لقاعدة البيانات.\n**DATA|name=${examSession.name}|code=${examSession.code}|s1=${scoreT1}|s2=${scoreT2}|s3=${scoreT3}|s4=${scoreT4}**`,
+                description: `تم تصحيح الاختبار آلياً وترحيله لقاعدة البيانات.\n**DATA|name=${examSession.name}|code=${toEnDigits(examSession.code)}|s1=${scoreT1}|s2=${scoreT2}|s3=${scoreT3}|s4=${scoreT4}**`,
                 color: 3447003,
                 fields: [
                   { name: "👤 المرشح", value: `\`${fullNameAndCode}\``, inline: true },
                   { name: "🏆 المجموع النظري", value: `**${formatScore(totalTheory)} / 60**`, inline: true },
-                  { name: "📊 تفاصيل الأقسام", value: `مستند: ${scoreT1} | دورات: ${scoreT2} | ميداني: ${scoreT3} | عام: ${scoreT4}`, inline: false }
+                  { name: "📊 تفاصيل الأقسام", value: `مستند: ${formatScore(scoreT1)} | دورات: ${formatScore(scoreT2)} | ميداني: ${formatScore(scoreT3)} | عام: ${formatScore(scoreT4)}`, inline: false }
                 ]
               }]
             })
@@ -1475,7 +1559,7 @@
         document.getElementById('resScoreT3').textContent = formatScore(scoreT3) + ' / 15';
         document.getElementById('resScoreT4').textContent = formatScore(scoreT4) + ' / 15';
         document.getElementById('resTotalTheory').textContent = formatScore(totalTheory) + ' / 60';
-        document.getElementById('resSecurityNote').textContent = `سجل الأمان: ${examSession.warnings} مخالفات • تم الترحيل لصف رقم (${targetIdx + 1})`;
+        document.getElementById('resSecurityNote').textContent = `سجل الأمان: ${toEnDigits(examSession.warnings)} مخالفات • تم الترحيل لصف رقم (${toEnDigits(targetIdx + 1)})`;
 
         document.getElementById('examQuestionsStep').style.display = 'none';
         document.getElementById('examResultStep').style.display = 'block';
@@ -1487,7 +1571,7 @@
 
       document.addEventListener('visibilitychange', () => {
         if (examSession.active && document.hidden) {
-          examSession.warnings++; document.getElementById('examWarningsDisplay').textContent = examSession.warnings + ' / 3'; showToast('⚠️ تحذير: خروج من النافذة!');
+          examSession.warnings++; document.getElementById('examWarningsDisplay').textContent = toEnDigits(examSession.warnings) + ' / 3'; showToast('⚠️ تحذير: خروج من النافذة!');
         }
       });
 
@@ -1502,15 +1586,15 @@
         if (!discordCandSelect) return;
         const currentVal = discordCandSelect.value; discordCandSelect.innerHTML = '';
         appState.candidates.forEach((c, idx) => {
-          const opt = document.createElement('option'); opt.value = idx; opt.textContent = (idx + 1) + ' — ' + ((c.name && c.name.indexOf('.....') === -1) ? c.name : ('مرشح رقم ' + (idx + 1))); discordCandSelect.appendChild(opt);
+          const opt = document.createElement('option'); opt.value = idx; opt.textContent = toEnDigits(idx + 1) + ' — ' + ((c.name && c.name.indexOf('.....') === -1) ? toEnDigits(c.name) : ('مرشح رقم ' + toEnDigits(idx + 1))); discordCandSelect.appendChild(opt);
         });
         if (currentVal && parseInt(currentVal, 10) < appState.candidates.length) discordCandSelect.value = currentVal;
       }
 
       function buildDiscordEmbedText() {
         const c = appState.candidates[parseInt(discordCandSelect.value || '0', 10) || 0]; if (!c) return '';
-        const m = computeCandidateMetrics(c); const stage = discordStageType.value; const approver = discordApproverInput.value.trim() || '[P-010] هاني الحربي';
-        let cleanName = c.name || 'هاني الحربي', cleanCode = 'P-010';
+        const m = computeCandidateMetrics(c); const stage = discordStageType.value; const approver = toEnDigits(discordApproverInput.value.trim() || '[P-010] هاني الحربي');
+        let cleanName = toEnDigits(c.name || 'هاني الحربي'), cleanCode = 'P-010';
         const bMatch = cleanName.match(/\[([^\]]+)\]/);
         if (bMatch) { cleanCode = bMatch[1].trim(); cleanName = cleanName.replace(/\[[^\]]+\]/, '').trim(); }
         else if (cleanName.indexOf('-') !== -1) { const pts = cleanName.split('-'); cleanName = pts[0].trim(); cleanCode = pts[1].trim(); }
@@ -1575,7 +1659,7 @@
         if (!listEl) return; listEl.innerHTML = '';
         EXAM_QUESTIONS.forEach(q => {
           const div = document.createElement('div'); div.style.cssText = 'padding: 8px 10px; background: #fff; border: 1px solid #e2e8f0; border-radius: 6px;';
-          div.innerHTML = `<div style="display:flex; justify-content:space-between; color:#1e3a5f; font-weight:800; margin-bottom:3px;"><span>س${q.id}: ${q.q}</span><span style="color:#b99145; font-size:11.5px;">${q.sectionName}</span></div><div style="color:#15803d; font-weight:700; font-size:12px;">✅ الإجابة: ${q.options[q.correct]}</div>`;
+          div.innerHTML = `<div style="display:flex; justify-content:space-between; color:#1e3a5f; font-weight:800; margin-bottom:3px;"><span class="en-num">س${toEnDigits(q.id)}: ${q.q}</span><span style="color:#b99145; font-size:11.5px;">${q.sectionName}</span></div><div style="color:#15803d; font-weight:700; font-size:12px;">✅ الإجابة: ${q.options[q.correct]}</div>`;
           listEl.appendChild(div);
         });
       }
