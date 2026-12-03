@@ -427,6 +427,8 @@
       border-radius: 3px;
       transition: background 0.15s, box-shadow 0.15s;
       cursor: text;
+      min-width: 24px;
+      display: inline-block;
     }
     [contenteditable="true"]:hover { background: rgba(255, 255, 255, 0.08); }
     [contenteditable="true"]:focus {
@@ -704,7 +706,7 @@
       <div class="control-group">
         <div class="control-hint">
           <span>✏️</span>
-          <span>اضغط على أي عنوان أو اسم أو درجة للتعديل المباشر</span>
+          <span>أي تعديل في اللوحة العلوية أو العناوين أو الدرجات يُحفظ تلقائياً في الشيت والمتصفح</span>
         </div>
         <button type="button" class="btn btn-gold" id="btnAddRow" title="إضافة صف مرشح جديد"><span>+ إضافة مرشح</span></button>
         <button type="button" class="btn btn-navy" id="btnRemoveRow" title="حذف آخر صف في الجدول"><span>- حذف آخر صف</span></button>
@@ -717,6 +719,7 @@
       <div class="control-group">
         <button type="button" class="btn btn-navy" id="btnSyncSheet" title="تحديث فوري من Google Sheets"><span>🔄 مزامنة من الشيت</span></button>
         <button type="button" class="btn btn-gold" id="btnLoadSheriffData"><span>🛡️ استيراد مرشحي قطاع الشيرف</span></button>
+        <button type="button" class="btn btn-navy" id="btnResetHeaders" title="إعادة العناوين والتواقيع للوضع الافتراضي"><span>♻️ إعادة ضبط العناوين</span></button>
         <button type="button" class="btn btn-red" id="btnZeroScores"><span>🗑️ تصفير الدرجات</span></button>
         <button type="button" class="btn btn-navy" id="btnExportCSV"><span>📥 تصدير Excel / CSV</span></button>
         <button type="button" class="btn btn-green" id="btnPrint"><span>🖨️ طباعة / حفظ PDF</span></button>
@@ -742,33 +745,33 @@
               <div class="logo-overlay">تغيير الشعار</div>
             </div>
             <div class="agency-titles">
-              <div class="agency-main" contenteditable="true" id="editAgencyMain">لَجنَة تَرْشِيح الضُّبَّاط</div>
-              <div class="agency-sub" contenteditable="true" id="editAgencySub">قطاع الشيرف</div>
+              <div class="agency-main" contenteditable="true" id="editAgencyMain" data-persist="editAgencyMain">لَجنَة تَرْشِيح الضُّبَّاط</div>
+              <div class="agency-sub" contenteditable="true" id="editAgencySub" data-persist="editAgencySub">قطاع الشيرف</div>
             </div>
           </div>
 
           <!-- Center side: Main Course Titles -->
           <div class="banner-center">
-            <h1 class="course-title-main" contenteditable="true" id="editMainTitle">رصد درجات الاختبار العملي والنظري لـ دورة ترشيح الضباط</h1>
-            <div class="course-rank-title" contenteditable="true" id="editRankTitle">( رئيس رُقباء )</div>
-            <div class="course-year-sub" contenteditable="true" id="editCourseSub">دورة ترشيح الضباط • العام التدريبي 1447 هـ / 2026 م</div>
+            <h1 class="course-title-main" contenteditable="true" id="editMainTitle" data-persist="editMainTitle">رصد درجات الاختبار العملي والنظري لـ دورة ترشيح الضباط</h1>
+            <div class="course-rank-title" contenteditable="true" id="editRankTitle" data-persist="editRankTitle">( رئيس رُقباء )</div>
+            <div class="course-year-sub" contenteditable="true" id="editCourseSub" data-persist="editCourseSub">دورة ترشيح الضباط • العام التدريبي 1447 هـ / 2026 م</div>
           </div>
 
           <!-- Left side: Metadata Box -->
           <div class="banner-left">
             <div class="meta-box">
-              <div class="meta-box-header" contenteditable="true" id="editCountryHeader">المملكة العربية السعودية</div>
+              <div class="meta-box-header" contenteditable="true" id="editCountryHeader" data-persist="editCountryHeader" style="display:block;">المملكة العربية السعودية</div>
               <div class="meta-row">
                 <span class="meta-label">رقم الدورة:</span>
-                <span class="meta-val en-num" contenteditable="true" id="editCourseCode">TR-2026/01</span>
+                <span class="meta-val en-num" contenteditable="true" id="editCourseCode" data-persist="editCourseCode">TR-2026/01</span>
               </div>
               <div class="meta-row">
                 <span class="meta-label">تاريخ الرصد:</span>
-                <span class="meta-val-rtl" contenteditable="true" id="editCourseDate">1447 هـ</span>
+                <span class="meta-val-rtl" contenteditable="true" id="editCourseDate" data-persist="editCourseDate">1447 هـ</span>
               </div>
               <div class="meta-row">
                 <span class="meta-label">الحالة:</span>
-                <span class="meta-val-rtl" contenteditable="true" id="editCourseStatus">معتمدة</span>
+                <span class="meta-val-rtl" contenteditable="true" id="editCourseStatus" data-persist="editCourseStatus">معتمدة</span>
               </div>
             </div>
           </div>
@@ -779,32 +782,32 @@
           <!-- RIGHT PANEL: Candidates Grades Table -->
           <section class="panel-card">
             <div class="panel-header">
-              <span contenteditable="true" id="editTableHeader">جدول رصد درجات المرشحين</span>
+              <span contenteditable="true" id="editTableHeader" data-persist="editTableHeader">جدول رصد درجات المرشحين</span>
             </div>
             <div class="table-container">
               <table class="score-table" id="candidatesTable">
                 <thead>
                   <tr>
-                    <th rowspan="2" style="width: 38px;" contenteditable="true">الرقم</th>
-                    <th rowspan="2" style="width: 98px; min-width: 98px;" contenteditable="true">الرتبة</th>
-                    <th rowspan="2" style="min-width: 145px;" contenteditable="true">الاسم والكود</th>
-                    <th colspan="5" class="group-theory" contenteditable="true">الاختبار النظري (60)</th>
-                    <th colspan="4" class="group-practical" contenteditable="true">الاختبار العملي (40)</th>
-                    <th rowspan="2" style="width: 58px; line-height: 1.3;" contenteditable="true">تقييم<br/>قيادي<br/>(بونص)</th>
-                    <th colspan="2" class="group-final" contenteditable="true">المجموع الأخير (100)</th>
+                    <th rowspan="2" style="width: 38px;" contenteditable="true" data-persist="th_num">الرقم</th>
+                    <th rowspan="2" style="width: 98px; min-width: 98px;" contenteditable="true" data-persist="th_rank">الرتبة</th>
+                    <th rowspan="2" style="min-width: 145px;" contenteditable="true" data-persist="th_name">الاسم والكود</th>
+                    <th colspan="5" class="group-theory" contenteditable="true" data-persist="th_theory_grp">الاختبار النظري (60)</th>
+                    <th colspan="4" class="group-practical" contenteditable="true" data-persist="th_prac_grp">الاختبار العملي (40)</th>
+                    <th rowspan="2" style="width: 58px; line-height: 1.3;" contenteditable="true" data-persist="th_lead">تقييم<br/>قيادي<br/>(بونص)</th>
+                    <th colspan="2" class="group-final" contenteditable="true" data-persist="th_final_grp">المجموع الأخير (100)</th>
                   </tr>
                   <tr>
-                    <th class="sub-th" contenteditable="true">مستند<br/>الدورة / 15</th>
-                    <th class="sub-th" contenteditable="true">الدورات<br/>السابقة / 15</th>
-                    <th class="sub-th" contenteditable="true">القسم<br/>الميداني / 15</th>
-                    <th class="sub-th" contenteditable="true">القسم<br/>العام / 15</th>
-                    <th class="sub-th-sum" contenteditable="true">مجموع<br/>النظري</th>
-                    <th class="sub-th" contenteditable="true">الانضباط<br/>10</th>
-                    <th class="sub-th" contenteditable="true">قواعد<br/>الميدان / 10</th>
-                    <th class="sub-th" contenteditable="true">أسئلة<br/>عامة / 10</th>
-                    <th class="sub-th" contenteditable="true">مداهمة<br/>وتفاوض / 10</th>
-                    <th class="sub-th-sum" contenteditable="true">الدرجة / 100</th>
-                    <th class="sub-th" contenteditable="true">الحالة</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_t1">مستند<br/>الدورة / 15</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_t2">الدورات<br/>السابقة / 15</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_t3">القسم<br/>الميداني / 15</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_t4">القسم<br/>العام / 15</th>
+                    <th class="sub-th-sum" contenteditable="true" data-persist="th_tsum">مجموع<br/>النظري</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_p1">الانضباط<br/>10</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_p2">قواعد<br/>الميدان / 10</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_p3">أسئلة<br/>عامة / 10</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_p4">مداهمة<br/>وتفاوض / 10</th>
+                    <th class="sub-th-sum" contenteditable="true" data-persist="th_fscore">الدرجة / 100</th>
+                    <th class="sub-th" contenteditable="true" data-persist="th_fstatus">الحالة</th>
                   </tr>
                 </thead>
                 <tbody id="candidatesBody"></tbody>
@@ -815,7 +818,7 @@
           <!-- LEFT PANEL: Course KPIs & Statistics -->
           <aside class="panel-card">
             <div class="panel-header">
-              <span contenteditable="true" id="editKpiHeader">لوحة مؤشرات وإحصائيات الدورة</span>
+              <span contenteditable="true" id="editKpiHeader" data-persist="editKpiHeader">لوحة مؤشرات وإحصائيات الدورة</span>
             </div>
             <div class="kpi-body">
               <div class="kpi-card-wide kpi-navy">
@@ -872,9 +875,9 @@
       </div>
       <!-- BOTTOM FOOTER BAR -->
       <footer class="bottom-footer">
-        <div class="footer-sign"><span contenteditable="true">اعتماد مقرر اللجنة:</span> <span class="footer-dots" contenteditable="true">جلود العنزي [P-027]</span></div>
-        <div class="footer-center" contenteditable="true">لجنة ترشيح الضباط • نظام رصد الدرجات والتقييم الإلكتروني</div>
-        <div class="footer-sign"><span contenteditable="true">اعتماد رئيس اللجنة:</span> <span class="footer-dots" contenteditable="true">هاني الحربي [P-010]</span></div>
+        <div class="footer-sign"><span contenteditable="true" data-persist="ft_label_1">اعتماد مقرر اللجنة:</span> <span class="footer-dots" contenteditable="true" data-persist="ft_val_1">جلود العنزي [P-027]</span></div>
+        <div class="footer-center" contenteditable="true" data-persist="ft_center">لجنة ترشيح الضباط • نظام رصد الدرجات والتقييم الإلكتروني</div>
+        <div class="footer-sign"><span contenteditable="true" data-persist="ft_label_2">اعتماد رئيس اللجنة:</span> <span class="footer-dots" contenteditable="true" data-persist="ft_val_2">هاني الحربي [P-010]</span></div>
       </footer>
     </div>
   </div>
@@ -1045,11 +1048,11 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'officers_course_dashboard_v4';
+      const STORAGE_KEY = 'officers_course_dashboard_v6';
+      const PREV_STORAGE_KEYS = ['officers_course_dashboard_v5', 'officers_course_dashboard_v4'];
       const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxCdvLwKlHmdH_g5oVWJ00SNjVIyUNOhj71TVmKXVCOeL1F31j5OxVK8XgU1P92vLQuaQ/exec";
       const THEORY_WEBHOOK_URL = "https://discord.com/api/webhooks/1573060575456530514/1i7tdJypxPUhiUwTe8ZJACTnreILO2buqwjM4fSuDSqwEk6FbMsYQVeVoZAPagpl9Nom";
 
-      // دالة إجبارية لتحويل أي أرقام عربية هندية أو فارسية إلى أرقام إنجليزية (0-9) دائماً
       function toEnDigits(val) {
         if (val === null || val === undefined) return '';
         return String(val)
@@ -1059,9 +1062,8 @@
       }
 
       const EXAM_QUESTIONS = [
-        // القسم 1: مستند الدورة (10 أسئلة = 15 درجة)
         { id: 1, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ماهو ترشيح الضباط ؟', options: ['هي دورة تاسيسية لتعليم و تدريب الافراد على اتخاذ القرار المناسب في الوقت المناسب', 'هي دورة تأسيسية لتعليم العسكري الرماية و المداهمة و أدارة الوحدات أثناء المداهمات', 'هي تعليم العسكر كيفية المباشرة كضابط', 'هي دورة تاسيسية للمترشحين لرتبة ملازم ل تدريبهم و تاهيلهم للقيادة العسكرية بالشكل الصحيح'], correct: 3 },
-        { id: 2, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'أذكر الرتب العسكرية للضباط في قطاع الشيرف ؟', options: ['ملازم - ملازم اول - نقيب - مقدم ركن - رائد ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد - مقدم ركن- عميد ركن - عقيد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد - مقدم ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد ركن - مقدم ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن'], correct: 2 },
+        { id: 2, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'أذكر الرتب العسكرية للضباط في قطاع الشيرف ؟', options: ['ملازم - ملازم اول - نقيب - مقدم ركن - رائد ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد - مقدم ركن- عميد ركن - عقيد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد - مقدم ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن', 'ملازم - ملازم اول - نقيب - رائد - مقدم ركن - عقيد ركن - عميد ركن - لواء ركن - فريق ركن - فريق اول ركن'], correct: 2 },
         { id: 3, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر أهم صفتين يجب أن يمتلكها الضابط الناجح:', options: ['القدوة الحسنة واتخاذ القرار تحت الضغط', 'الحزم المفرط وفرض الهيبة بالقوة', 'المرونة الدائمة وتجنب الصدام مع الأفراد', 'السرعة في التنفيذ وتفويض كامل المسؤوليات'], correct: 0 },
         { id: 4, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر السلوكيات التي تمنع على الضابط أثناء المباشرة ؟', options: ['مجازاة العسكري على انفراد واستعمال الكاربون في الحالات الطارئة', 'رفع التقارير للشؤون العسكرية ومناقشة ملاحظات الأفراد بعد انتهاء المهمة', 'مجازاة العسكري أمام المواطنين واستعمال الكاربون بشكل عشوائي', 'تطبيق تعليمات الانضباط داخل الدورة والالتزام بالسرية التامة أثناء الإجازة'], correct: 2 },
         { id: 5, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'اختر مفهوم الضابط ودوره في المنظومة الأمنية:', options: ['ضبط الميدان بشكل عام، والتأكد من سريان البلاغات بلا عشوائية، ومنع تكدس أكثر من 3 عساكر في الحالة الواحدة', 'متابعة نداءات الاستغاثة، والسماح بمباشرة أكثر من 3 عساكر في الحالة، وتولي حالات السجن شخصياً', 'التعقيب خلف ضباط المناطق، والسماح للوحدات بأخذ غفوة لا تتجاوز 15 دقيقة، ومباشرة جميع الحالات', 'دعم الوحدات في الحالات العادية فقط، والاكتفاء بمراقبة البلاغات دون التدخل في توزيع الأفراد بالميدان'], correct: 0 },
@@ -1070,8 +1072,6 @@
         { id: 8, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'وجود أكثر من دورية في نفس الموقع (تنويه: لا يوجد حالة في الموقع) يؤدي إلى:', options: ['تنظيم العمل', 'تكدس وإرباك في الموقع', 'سرعة الإنجاز', 'زيادة الأمن'], correct: 1 },
         { id: 9, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'ما الإجراء المترتب على استغلال الضابط لصلاحياته أو نفوذه لتحقيق مصالح شخصية؟', options: ['يُعد مخالفة صريحة لتعليمات الانضباط ويعرّض صاحبه للمساءلة من الشؤون العسكرية', 'يُسمح به بشكل محدود خارج أوقات الذروة بشرط عدم الإضرار بسير العمل الميداني', 'يُكتفى بتنبيه شفوي من القائد المباشر دون رفع أي تقرير للشؤون العسكرية', 'يُعد تصرفاً نظامياً متى ما كان الهدف منه تسريع إنهاء المعاملات الخاصة بالزملاء'], correct: 0 },
         { id: 10, section: 't1', sectionName: 'مستند الدورة (15 درجة)', q: 'واجب الضابط تجاه الوحدات التابعة له هو:', options: ['متابعتها والتعقيب خلفها لضمان سريان العمل ومنع التكدس', 'مراقبة مواقعها عن بُعد والاكتفاء بالتقارير المرفوعة نهاية المهمة', 'توجيهها لمباشرة جميع الحالات معاً لتسريع إنهاء البلاغات الميدانية', 'منحها حرية التصرف الميداني الكامل دون التدخل في توزيعها'], correct: 0 },
-
-        // القسم 2: الدورات السابقة (8 أسئلة = 15 درجة)
         { id: 11, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'يمنع في حال تفعيل الدورات اختيار موجة مخالفة عن الموجات الرئيسية المحددة مثال (4.1 و 6.1) ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
         { id: 12, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'أثناء تفعيل دورة الاستخبارات يمنع لبس بدلة المواطن ومباشرة الحملة كمخبر ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
         { id: 13, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'لا يسمح بتفعيل دورة قوة المهام والواجبات الخاصة وترك التوجيهات الأساسية شاغرة ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
@@ -1080,8 +1080,6 @@
         { id: 16, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'بعد انتهاء التفاوض يتم :', options: ['ترك المجرمين يغادرون الموقع', 'استجواب الرهينة', 'توزيع الوحدات وإنذار المجرمين بالمداهمة'], correct: 2 },
         { id: 17, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'بعد خروج الرهينة يتم :', options: ['أخذ أقوالها فوراً', 'تفتيشها والتأكد من عدم حملها ممنوعات', 'السماح لها بالمغادرة مباشرة', 'تصويرها لتوثيق الحالة فقط'], correct: 1 },
         { id: 18, section: 't2', sectionName: 'الدورات السابقة (15 درجة)', q: 'أثناء تفعيل دورة خدمات الطرق في حال المركبة مسروقة يمنع السحب من المركبة ونكتفي فقط في تسطيحها ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
-
-        // القسم 3: القسم الميداني (7 أسئلة = 15 درجة)
         { id: 19, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'يمنع منعاً باتاً رفع نداء استغاثة في نقطة تفتيش مهما كان السبب ؟', options: ['صحيح', 'غير صحيح'], correct: 0 },
         { id: 20, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'من واجبات الضابط في نقاط التفتيش:', options: ['عدم التدخل', 'متابعة إجراءات التفتيش والتأكد من النظام', 'ترك العمل للعساكر فقط', 'مغادرة النقطة بسرعة'], correct: 1 },
         { id: 21, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'ما الالتزامات المطلوبة من المتدرب أو الضابط أثناء الإجازة؟', options: ['تمثيل القطاع والامتناع عن أي تصرف أو إساءة لفظية وسلوكية تمس الزملاء أو السمعة', 'التوقف عن تمثيل القطاع مؤقتاً وحصر الالتزام العسكري داخل أوقات الدوام الرسمي فقط', 'إمكانية مناقشة تفاصيل الدورة مع الزملاء خارج الخدمة بشرط عدم نشرها في البث العام', 'الاقتصار على تجنب الإساءة الجسدية مع مرونة التعامل اللفظي خارج نطاق المهام الرسمية'], correct: 0 },
@@ -1089,8 +1087,6 @@
         { id: 23, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'ماذا تفعل إذا اشتكى المواطن من سوء تعامل أحد الأفراد ؟', options: ['حسن الاستماع وتفهم الشكوى ثم محاسبة الفرد بعيداً عن المواطنين', 'استدعاء الفرد ومواجهته بالمواطن فوراً لإثبات الحياد والشفافية', 'تبرير تصرف الفرد وإغلاق النقاش مباشرة حفاظاً على هيبة القطاع', 'توجيه المواطن لحل الخلاف مع الفرد ودياً خارج إطار القطاع'], correct: 0 },
         { id: 24, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'أثناء تفتيش مركبة، بدأ المواطن يرفع صوته عليك، ما ردة فعلك الصحيحة ؟', options: ['الحفاظ على الاحترام المتبادل وضبط النفس وعدم رد الإساءة، والاستمرار في الإجراء بلباقة وهدوء يعكس صورة ممتازة للقطاع', 'إيقاف التفتيش ومطالبته بخفض صوته أولاً بنفس الحدة قبل استكمال أي إجراء أمني', 'الرد عليه بحزم لإسكاته فوراً حتى لا يظن المواطنون المحيطون بضعف موقف رجل الأمن', 'التغاضي عن استكمال تفتيش المركبة والاكتفاء بتنبيهه شفوياً لإنهاء الموقف بأسرع وقت'], correct: 0 },
         { id: 25, section: 't3', sectionName: 'القسم الميداني (15 درجة)', q: 'كيف تتعامل مع مواطن داخل موقع نداء استغاثة وهو يعيق العمل ؟', options: ['توجيهه بالابتعاد عن موقع الحالة بلباقة واحترام مع ضبط النفس، لضمان سير العمل الميداني دون تعطيل وإظهار القطاع بصورة ممتازة', 'استخدام الأسلوب الصارم وإبعاده بالقوة فوراً دون الحاجة لتوضيح السبب لأن الموقع منطقة عمليات', 'تركه في الموقع وتأجيل مباشرة نداء الاستغاثة حتى يغادر من تلقاء نفسه تفادياً لأي احتكاك', 'الدخول معه في نقاش مطوّل داخل موقع الحالة لإقناعه بوجهة نظر القطاع قبل مباشرة البلاغ'], correct: 0 },
-
-        // القسم 4: القسم العام (5 أسئلة = 15 درجة)
         { id: 26, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي العهدة العسكرية مع ذكرها ؟', options: ['الأسلحة والمركبات الخاصة بالقطاع ويُسمح باستخدامها في الأغراض الشخصية', 'المكافآت المالية التي تُصرف للوحدات بعد انتهاء الحملات الأمنية الكبرى', 'الصلاحيات الإدارية الممنوحة للضابط ويحق له التنازل عنها لأي فرد', 'المعدات والمركبات المسلمة للعسكري ويجب المحافظة عليها وعدم إهمالها'], correct: 3 },
         { id: 27, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام الشرطة العسكرية ؟', options: ['متابعة الانضباط العسكري ومحاسبة المخالفين للأنظمة والتعليمات داخل القطاع', 'مباشرة جميع بلاغات المواطنين والسرقات خارج نطاق المقرات العسكرية', 'توزيع التعيينات والترقيات الإدارية واعتماد ملفات المتقدمين الجدد', 'قيادة العمليات الميدانية الهجومية والتفاوض في حالات احتجاز الرهائن'], correct: 0 },
         { id: 28, section: 't4', sectionName: 'القسم العام (15 درجة)', q: 'ماهي مهام الشؤون الإدارية ؟', options: ['تنظيم السجلات والملفات والترقيات ومتابعة الشؤون الإدارية', 'التأكد من عدم أخذ إجازة طويلة وصرف المستحقات المالية للأفراد', 'التحقيق الميداني في مخالفات الانضباط وإصدار العقوبات العسكرية الفورية الخاصة برتبة رقيب ورقيب أول', 'تدريب المستجدين على الرماية والتكتيكات الميدانية في ميادين التدريب'], correct: 0 },
@@ -1106,7 +1102,19 @@
         return list;
       }
 
-      let appState = { passThreshold: 60, candidates: createDefaultCandidates(13) };
+      const defaultEditableHTML = {};
+      document.querySelectorAll('[data-persist]').forEach(el => {
+        defaultEditableHTML[el.dataset.persist] = el.innerHTML;
+      });
+      const defaultLogoSrc = document.getElementById('officialLogoImg').src;
+
+      let appState = {
+        passThreshold: 60,
+        candidates: createDefaultCandidates(13),
+        editableTexts: {},
+        customLogo: null
+      };
+
       const tbody = document.getElementById('candidatesBody');
       const passThresholdInput = document.getElementById('passThresholdInput');
       const toastEl = document.getElementById('toastMsg');
@@ -1120,19 +1128,119 @@
         toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
       }
 
-      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {} }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+      }
+
+      function applySavedEditableTexts(metaObj) {
+        const sourceMap = (metaObj && typeof metaObj === 'object') ? metaObj : (appState.editableTexts || {});
+        document.querySelectorAll('[data-persist]').forEach(el => {
+          const key = el.dataset.persist;
+          if (Object.prototype.hasOwnProperty.call(sourceMap, key) && sourceMap[key] !== undefined && sourceMap[key] !== '') {
+            el.innerHTML = sourceMap[key];
+            appState.editableTexts[key] = sourceMap[key];
+          }
+        });
+        if (appState.customLogo) {
+          document.getElementById('officialLogoImg').src = appState.customLogo;
+        }
+        saveState();
+      }
+
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.candidates)) {
-              appState = Object.assign(appState, parsed);
-              passThresholdInput.value = toEnDigits(appState.passThreshold || 60);
+          const keysToCheck = [STORAGE_KEY].concat(PREV_STORAGE_KEYS);
+          for (let i = 0; i < keysToCheck.length; i++) {
+            const raw = localStorage.getItem(keysToCheck[i]);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.candidates)) {
+                appState = Object.assign(appState, parsed);
+                passThresholdInput.value = toEnDigits(appState.passThreshold || 60);
+                break;
+              }
             }
           }
         } catch (e) {}
+        applySavedEditableTexts();
       }
+
+      // إرسال بيانات اللوحة العلوية والعناوين والتواقيع إلى Google Sheets
+      let sheetMetaTimer = null;
+      function pushMetaToGoogleSheet(showNotice) {
+        if (!SHEET_WEB_APP_URL || !SHEET_WEB_APP_URL.startsWith("http")) return;
+        const payload = {
+          action: "meta",
+          meta: appState.editableTexts || {},
+          passThreshold: appState.passThreshold
+        };
+        fetch(SHEET_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(() => {
+            if (showNotice) showToast("✅ تم تثبيت التعديلات في Google Sheets والمتصفح");
+          })
+          .catch(() => {});
+      }
+
+      function scheduleMetaSave() {
+        saveState();
+        clearTimeout(sheetMetaTimer);
+        sheetMetaTimer = setTimeout(() => {
+          pushMetaToGoogleSheet(false);
+          showToast("✅ تم حفظ وتثبيت التعديل");
+        }, 800);
+      }
+
+      document.querySelectorAll('[data-persist]').forEach(el => {
+        el.addEventListener('input', function () {
+          const hasArabicNums = /[٠-٩۰-۹]/.test(el.textContent);
+          if (hasArabicNums) {
+            const sel = window.getSelection();
+            const offset = sel && sel.rangeCount > 0 ? sel.getRangeAt(0).startOffset : null;
+            el.innerHTML = toEnDigits(el.innerHTML);
+            if (offset !== null && el.firstChild) {
+              try {
+                const range = document.createRange();
+                const pos = Math.min(offset, el.firstChild.length);
+                range.setStart(el.firstChild, pos);
+                range.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(range);
+              } catch (e) {}
+            }
+          }
+          appState.editableTexts[el.dataset.persist] = el.innerHTML;
+          scheduleMetaSave();
+        });
+
+        el.addEventListener('blur', function () {
+          el.innerHTML = toEnDigits(el.innerHTML);
+          appState.editableTexts[el.dataset.persist] = el.innerHTML;
+          saveState();
+          pushMetaToGoogleSheet(false);
+        });
+      });
+
+      document.getElementById('btnResetHeaders').addEventListener('click', function () {
+        appState.editableTexts = {};
+        appState.customLogo = null;
+        document.querySelectorAll('[data-persist]').forEach(el => {
+          const key = el.dataset.persist;
+          if (defaultEditableHTML[key] !== undefined) {
+            el.innerHTML = defaultEditableHTML[key];
+          }
+        });
+        document.getElementById('officialLogoImg').src = defaultLogoSrc;
+        saveState();
+        pushMetaToGoogleSheet(true);
+        showToast('♻️ تمت إعادة العناوين والشعار للوضع الافتراضي');
+      });
 
       function clampNum(val, min, max) {
         const cleaned = toEnDigits(val).replace(/[^0-9.-]/g, '');
@@ -1230,28 +1338,33 @@
         saveState();
       }
 
-      // Sync from Google Sheets Web App
+      // Sync from Google Sheets Web App (يشمل استعادة اللوحة العلوية والعناوين إن وجدت)
       async function syncFromGoogleSheet(showNotice) {
         if (!SHEET_WEB_APP_URL || !SHEET_WEB_APP_URL.startsWith("http")) {
           if (showNotice) showToast("⚠️ لم يتم إضافة رابط Web App في الكود بعد");
           return;
         }
         try {
-          if (showNotice) showToast("⏳ جاري جلب الدرجات والاعتمادات من Google Sheets...");
+          if (showNotice) showToast("⏳ جاري جلب البيانات واللوحة من Google Sheets...");
           const res = await fetch(SHEET_WEB_APP_URL);
           const result = await res.json();
-          if (result.ok && Array.isArray(result.candidates) && result.candidates.length > 0) {
-            appState.candidates = result.candidates.map((c, idx) => ({
-              id: 'sheet_' + idx,
-              rank: c.rank || 'رئيس رقباء',
-              name: toEnDigits(c.name || '.............................'),
-              t1: clampNum(c.t1, 0, 15), t2: clampNum(c.t2, 0, 15), t3: clampNum(c.t3, 0, 15), t4: clampNum(c.t4, 0, 15),
-              p1: clampNum(c.p1, 0, 10), p2: clampNum(c.p2, 0, 10), p3: clampNum(c.p3, 0, 10), p4: clampNum(c.p4, 0, 10),
-              lead: clampNum(c.lead, 0, 20),
-              manualStatus: c.manualStatus || null
-            }));
-            renderTable();
-            if (showNotice) showToast("✅ تم تحديث الجدول من قاعدة البيانات بنجاح");
+          if (result.ok) {
+            if (result.meta && typeof result.meta === 'object') {
+              applySavedEditableTexts(result.meta);
+            }
+            if (Array.isArray(result.candidates) && result.candidates.length > 0) {
+              appState.candidates = result.candidates.map((c, idx) => ({
+                id: 'sheet_' + idx,
+                rank: c.rank || 'رئيس رقباء',
+                name: toEnDigits(c.name || '.............................'),
+                t1: clampNum(c.t1, 0, 15), t2: clampNum(c.t2, 0, 15), t3: clampNum(c.t3, 0, 15), t4: clampNum(c.t4, 0, 15),
+                p1: clampNum(c.p1, 0, 10), p2: clampNum(c.p2, 0, 10), p3: clampNum(c.p3, 0, 10), p4: clampNum(c.p4, 0, 10),
+                lead: clampNum(c.lead, 0, 20),
+                manualStatus: c.manualStatus || null
+              }));
+              renderTable();
+            }
+            if (showNotice) showToast("✅ تم تحديث اللوحة والجدول من قاعدة البيانات بنجاح");
           }
         } catch (err) {
           if (showNotice) showToast("⚠️ تعذر الاتصال بـ Google Sheets");
@@ -1260,7 +1373,6 @@
 
       document.getElementById('btnSyncSheet').addEventListener('click', () => syncFromGoogleSheet(true));
 
-      // Security: Admin Unlock
       document.getElementById('unlockAdminBtn').addEventListener('click', function () {
         const pin = toEnDigits(prompt('أدخل الرمز السري للجنة ترشيح الضباط:') || '');
         if (pin === '010') {
@@ -1273,7 +1385,6 @@
         }
       });
 
-      // Tabs Switcher
       const tabButtons = document.querySelectorAll('.tab-btn');
       const viewSections = document.querySelectorAll('.view-section');
       function switchTab(targetId) {
@@ -1286,7 +1397,6 @@
       }
       tabButtons.forEach(btn => btn.addEventListener('click', () => { if (btn.dataset.target) switchTab(btn.dataset.target); }));
 
-      // Table events (تحويل فوري للأرقام الإنجليزية عند الكتابة أو الخروج من الخلية)
       tbody.addEventListener('input', function (e) {
         const target = e.target;
         if (!target || !target.dataset) return;
@@ -1303,7 +1413,6 @@
           return;
         }
 
-        // السماح بالكتابة السلسة للكسور العشرية (مثل 13.5) مع تحويل الأرقام العربية لإنجليزية فوراً
         let rawClean = toEnDigits(target.value).replace(/[^0-9.]/g, '');
         if (target.value !== rawClean) target.value = rawClean;
 
@@ -1357,7 +1466,7 @@
         if (appState.candidates.length > 1) { appState.candidates.pop(); renderTable(); showToast('تم حذف آخر صف'); }
       });
       document.getElementById('btnSetPass60').addEventListener('click', function () {
-        appState.passThreshold = 60; passThresholdInput.value = '60'; appState.candidates.forEach(c => c.manualStatus = null); renderTable(); showToast('تم ضبط درجة الاجتياز على 60');
+        appState.passThreshold = 60; passThresholdInput.value = '60'; appState.candidates.forEach(c => c.manualStatus = null); renderTable(); pushMetaToGoogleSheet(false); showToast('تم ضبط درجة الاجتياز على 60');
       });
       passThresholdInput.addEventListener('input', function () {
         passThresholdInput.value = toEnDigits(passThresholdInput.value).replace(/[^0-9.]/g, '');
@@ -1366,7 +1475,6 @@
         renderTable();
       });
 
-      // Load Sheriff Roster
       document.getElementById('btnLoadSheriffData').addEventListener('click', function () {
         const sheriffRecords = [
           { name: 'هاني الحربي [P-010]', t1: 15, t2: 15, t3: 13.5, t4: 13.5, p1: 9, p2: 9, p3: 8, p4: 9, lead: 18 },
@@ -1396,7 +1504,6 @@
         showToast('تم تصفير جميع الدرجات');
       });
 
-      // Logo Upload
       const logoTrigger = document.getElementById('logoTrigger');
       const logoFileInput = document.getElementById('logoFileInput');
       logoTrigger.addEventListener('click', () => logoFileInput.click());
@@ -1404,11 +1511,17 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = ev => { if (ev.target && ev.target.result) { document.getElementById('officialLogoImg').src = ev.target.result; showToast('تم تحديث الشعار'); } };
+        reader.onload = ev => {
+          if (ev.target && ev.target.result) {
+            document.getElementById('officialLogoImg').src = ev.target.result;
+            appState.customLogo = ev.target.result;
+            saveState();
+            showToast('✅ تم تحديث وحفظ الشعار تلقائياً');
+          }
+        };
         reader.readAsDataURL(file);
       });
 
-      // Export & Print
       document.getElementById('btnExportCSV').addEventListener('click', function () {
         const headers = ['الرقم', 'الرتبة', 'الاسم والكود', 'مستند الدورة (15)', 'الدورات السابقة (15)', 'القسم الميداني (15)', 'القسم العام (15)', 'مجموع النظري (60)', 'الانضباط (10)', 'قواعد الميدان (10)', 'أسئلة عامة (10)', 'مداهمة وتفاوض (10)', 'تقييم قيادي (بونص)', 'الدرجة النهائية', 'الحالة'];
         const rows = [headers.join(',')];
@@ -1432,9 +1545,6 @@
       });
       document.getElementById('btnPrint').addEventListener('click', () => window.print());
 
-      // =========================================================================
-      // EXAM PORTAL LOGIC
-      // =========================================================================
       let examSession = { active: false, name: '', code: '', rank: '', warnings: 0, secondsLeft: 1200, timerInterval: null, answers: {}, shuffledMap: {} };
       function shuffleArray(arr) { const copy = arr.slice(); for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
       function formatTimer(sec) { const m = Math.floor(sec / 60); const s = sec % 60; return toEnDigits((m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s)); }
@@ -1575,9 +1685,6 @@
         }
       });
 
-      // =========================================================================
-      // DISCORD BOT EMBED LOGIC
-      // =========================================================================
       const discordCandSelect = document.getElementById('discordCandSelect');
       const discordStageType = document.getElementById('discordStageType');
       const discordApproverInput = document.getElementById('discordApproverInput');
@@ -1642,7 +1749,11 @@
 
       document.getElementById('btnCopyDiscordMsg').addEventListener('click', () => {
         const text = buildDiscordEmbedText();
-        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('تم النسخ');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('تم النسخ')).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('تم النسخ');
+        }
       });
 
       document.getElementById('btnSendDiscordWebhook').addEventListener('click', async () => {
